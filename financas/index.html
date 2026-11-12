@@ -63,6 +63,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .anual td,.anual th{padding:6px 8px;font-size:13px;white-space:nowrap}
 .anual td:first-child,.anual th:first-child{position:sticky;left:0;background:var(--card)}
 .anual tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+tr.tot.topo td{background:var(--bg);border-bottom:2px solid var(--line)}
 .btn{border:0;border-radius:9px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--brand2);color:#fff}
 .btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.sm{padding:4px 9px;font-size:13px;font-weight:500}
@@ -498,11 +499,11 @@ function painelCategorias(g){
     ${ant?`<button class="btn sec sm" data-copiar-metas="${g}|${ant}">Usar o gasto de ${MESES[+ant.slice(5)-1]}/${ant.slice(0,4)} como meta</button>`:''}</div>
   <p class="sub" style="margin:6px 0 10px">Clique na categoria para ver os lançamentos dela. Em "Lançar", digite o valor e aperte <b>Enter</b>. Meta mensal: digite e saia do campo para salvar${mes?'':' · no ano todo a meta é × 12'}. A % é sobre a renda da casa no período (${brl(renda)}).</p>
   <table><thead><tr><th>Categoria</th><th class="n">Meta/mês</th><th class="n">Real</th><th></th><th class="n">Diferença</th><th class="n">% da renda</th><th class="n">Lançar</th></tr></thead><tbody>
-  ${catsDe(g).map(linha).join('')}
-  <tr class="tot"><td><b>Total</b></td><td class="n"><b>${metaTot?brl(metaTot):'—'}</b></td><td class="n"><b>${brl(tot)}</b></td>
+  <tr class="tot topo"><td><b>Total</b></td><td class="n"><b>${metaTot?brl(metaTot):'—'}</b></td><td class="n"><b>${brl(tot)}</b></td>
     <td><div class="bar" style="margin:0"><i style="width:${metaTot?Math.min(100,tot/metaTot*100):0}%;background:${metaTot&&tot>metaTot?'var(--red)':'var(--green)'}"></i></div></td>
     <td class="n" style="color:${difTot<0?'var(--red)':'var(--green)'}"><b>${metaTot?(difTot<0?'estourou '+brl(-difTot):'sobra '+brl(difTot)):'—'}</b></td>
     <td class="n">${pctRenda(tot)}</td><td class="n"><button class="btn sec sm" data-novo="${g}" data-cat="__nova">+ Categoria</button></td></tr>
+  ${catsDe(g).map(linha).join('')}
   </tbody></table></div>`;
 }
 function catBars(g){
