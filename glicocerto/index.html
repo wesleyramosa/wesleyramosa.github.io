@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GlicoCerto</title>
+  <meta name="theme-color" content="#000000">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icone.svg">
+  <link rel="stylesheet" href="app.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="calc.js"></script>
+</head>
+<body>
+  <!-- Login por PIN -->
+  <section id="tela-login" class="login" hidden>
+    <div class="login-card">
+      <img src="icone.svg" alt="" width="64" height="64">
+      <h1>GlicoCerto</h1>
+      <p class="muted">Digite o PIN para entrar</p>
+      <form id="form-login">
+        <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" required>
+        <button class="btn primario" type="submit">Entrar</button>
+        <p id="login-erro" class="erro"></p>
+      </form>
+    </div>
+  </section>
+
+  <div id="app" hidden>
+    <header class="topo">
+      <div class="marca"><img src="icone.svg" alt="" width="28" height="28"><span>GlicoCerto</span></div>
+      <div class="periodo" role="group" aria-label="Período">
+        <button data-periodo="7">7 dias</button>
+        <button data-periodo="30" class="ativo">30 dias</button>
+        <button data-periodo="mes">Mês</button>
+        <button data-periodo="tudo">Tudo</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- PAINEL -->
+      <section id="aba-painel" class="aba ativa">
+        <h2 id="saudacao" class="titulo"></h2>
+        <div class="hero" id="hero"></div>
+        <div class="card basal" id="basal-card"></div>
+        <div class="tiles" id="tiles"></div>
+        <div class="card">
+          <h3>Tempo nas faixas</h3>
+          <div id="faixas-barra" class="faixas-barra"></div>
+          <div id="faixas-legenda" class="faixas-legenda"></div>
+        </div>
+        <div class="card">
+          <div class="card-topo"><h3>Registros de hoje</h3><span class="muted" id="hoje-data"></span></div>
+          <div id="lista-hoje" class="lista"></div>
+        </div>
+      </section>
+
+      <!-- GRÁFICOS -->
+      <section id="aba-graficos" class="aba">
+        <div class="card">
+          <h3>Glicose ao longo do tempo</h3>
+          <p class="muted sub">Faixa verde = alvo. Cada ponto é uma medição.</p>
+          <div class="grafico alto"><canvas id="g-glicose"></canvas></div>
+        </div>
+        <div class="grade-2">
+          <div class="card">
+            <h3>Média por refeição</h3>
+            <p class="muted sub">mg/dL — onde a glicose costuma estar mais alta</p>
+            <div class="grafico"><canvas id="g-refeicao"></canvas></div>
+          </div>
+          <div class="card">
+            <h3>Insulina por dia</h3>
+            <p class="muted sub">Unidades — dose da refeição + correção</p>
+            <div class="grafico"><canvas id="g-insulina"></canvas></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cal-topo">
+            <div><h3>Calendário de glicemias</h3>
+              <p class="muted sub">Cor = faixa da medição. Toque numa célula para ver o registro.</p></div>
+            <div class="mes-nav">
+              <button type="button" class="mes-seta" id="cal-ant" aria-label="Mês anterior">‹</button>
+              <label class="mes-btn" title="Escolher mês">
+                <span class="mes-ico" aria-hidden="true">📅</span>
+                <span id="cal-mes-nome"></span>
+                <input type="month" id="cal-mes" aria-label="Escolher mês">
+              </label>
+              <button type="button" class="mes-seta" id="cal-prox" aria-label="Próximo mês">›</button>
+            </div>
+          </div>
+          <div id="calendario" class="calendario"></div>
+        </div>
+        <div class="card">
+          <h3>Carboidratos por dia</h3>
+          <p class="muted sub">Gramas</p>
+          <div class="grafico"><canvas id="g-carbo"></canvas></div>
+        </div>
+      </section>
+
+      <!-- TABELA -->
+      <section id="aba-tabela" class="aba">
+        <div class="card">
+          <div class="card-topo">
+            <h3>Registros</h3>
+            <div class="acoes">
+              <select id="filtro-mes" aria-label="Mês"></select>
+              <a id="btn-csv" class="btn" href="/api/export.csv" download>Exportar CSV</a>
+            </div>
+          </div>
+          <div id="cartoes-mes" class="cartoes-mes"></div>
+          <div class="tabela-wrap">
+            <table class="tabela">
+              <thead><tr>
+                <th>Data</th><th>Refeição</th><th>Alimentos</th><th class="n">Carbo (g)</th><th class="n">Dose carbo</th>
+                <th class="n">Glicose</th><th class="n">Correção</th><th class="n">Total (U)</th><th></th>
+              </tr></thead>
+              <tbody id="tbody"></tbody>
+              <tfoot id="tfoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALIMENTOS -->
+      <section id="aba-alimentos" class="aba">
+        <div class="card">
+          <div class="card-topo">
+            <h3>Tabela de alimentos</h3>
+            <button class="btn primario" id="btn-novo-alimento" type="button">＋ Novo alimento</button>
+          </div>
+          <p class="muted sub">Carboidrato por 100 g (ou 100 ml). O app soma item por item: quantidade × valor ÷ 100. Valores da TACO (Unicamp) ou do rótulo do produto — confira com a nutricionista/médico.</p>
+          <input id="busca-alimento" type="search" placeholder="Buscar alimento…" autocomplete="off">
+          <div id="lista-alimentos" class="lista-alimentos"></div>
+        </div>
+        <div class="card">
+          <h3>Testar a conta</h3>
+          <p class="muted sub">Escreva a refeição como ela anota, separando por vírgula.</p>
+          <textarea id="teste-conta" rows="2" placeholder="40g pão, 40g ovos mexidos, 25ml leite, 75ml café"></textarea>
+          <div id="teste-resultado" class="conta"></div>
+        </div>
+      </section>
+
+      <!-- AJUSTES -->
+      <section id="aba-ajustes" class="aba">
+        <div class="card">
+          <h3>Parâmetros do cálculo</h3>
+          <p class="muted sub">Use sempre os valores definidos pela equipe médica. O app só faz a conta — mesma fórmula da planilha.</p>
+          <form id="form-config" class="form-grade">
+            <label>Nome<input name="nome" type="text"></label>
+            <label>Razão de carboidrato<small>1 U para cada … g</small><input name="razaoCarbo" type="number" step="0.1" min="1"></label>
+            <label>Fator de sensibilidade<small>1 U baixa … mg/dL</small><input name="sensibilidade" type="number" step="1" min="1"></label>
+            <label>Glicose alvo da correção<small>mg/dL</small><input name="alvo" type="number" step="1" min="1"></label>
+            <label>Abaixo disto é hipoglicemia<small>mg/dL</small><input name="faixaMin" type="number" step="1" min="1"></label>
+            <label>Acima disto é alta<small>mg/dL</small><input name="faixaMax" type="number" step="1" min="1"></label>
+            <label>Acima disto é muito alta<small>mg/dL</small><input name="muitoAlta" type="number" step="1" min="1"></label>
+            <label>Insulina lenta<small>nome</small><input name="basalNome" type="text"></label>
+            <label>Dose da lenta<small>U por dia</small><input name="basalDose" type="number" step="1" min="1"></label>
+            <label>Horário da lenta<small>lembrete no painel</small><input name="basalHora" type="time"></label>
+            <label class="check largo"><input name="correcaoNegativa" type="checkbox"> Permitir correção negativa abaixo do alvo<small>Desligado = abaixo do alvo a correção fica 0 (como na planilha)</small></label>
+            <div class="form-acoes"><button class="btn primario" type="submit">Salvar ajustes</button><span id="config-ok" class="muted"></span></div>
+          </form>
+          <div class="formula" id="formula"></div>
+        </div>
+        <div class="card">
+          <h3>📲 Telegram</h3>
+          <p class="muted sub">Registre por áudio ou texto pelo bot. Para ligar um celular, abra o bot no Telegram e mande:</p>
+          <div class="codigo-bot"><code id="bot-codigo">…</code></div>
+          <div id="bot-chats" class="muted"></div>
+        </div>
+      </section>
+    </main>
+
+    <button id="btn-novo" class="fab" aria-label="Novo registro">＋ Registrar</button>
+
+    <nav class="nav">
+      <button data-aba="painel" class="ativo"><span>◉</span>Painel</button>
+      <button data-aba="graficos"><span>📈</span>Gráficos</button>
+      <button data-aba="tabela"><span>▦</span>Tabela</button>
+      <button data-aba="alimentos"><span>🍽</span>Alimentos</button>
+      <button data-aba="ajustes"><span>⚙</span>Ajustes</button>
+    </nav>
+  </div>
+
+  <!-- Modal de registro -->
+  <dialog id="modal">
+    <form id="form-reg" method="dialog">
+      <div class="modal-topo"><h3 id="modal-titulo">Novo registro</h3><button type="button" class="x" id="fechar" aria-label="Fechar">✕</button></div>
+      <div class="form-grade">
+        <label>Data<input name="data" type="date" required></label>
+        <label>Hora<input name="hora" type="time"></label>
+        <label class="largo">Refeição<select name="refeicao" id="sel-refeicao"></select></label>
+        <label class="largo">O que comeu<textarea name="alimentos" rows="2" placeholder="Ex.: 40g pão, 40g queijo minas, 25ml leite, 75ml café"></textarea></label>
+        <div class="largo conta" id="conta-carbo"></div>
+        <div class="largo sugestoes" id="sugestoes"></div>
+        <label>Glicose<small>mg/dL</small><input name="glicose" type="number" inputmode="numeric" step="1" min="10" max="700"></label>
+        <label>Carboidratos<small id="carbo-fonte">g</small><input name="carbo" type="number" inputmode="decimal" step="0.1" min="0"></label>
+        <input type="hidden" name="carboFonte" value="manual">
+      </div>
+      <div class="calc" id="calc-preview"></div>
+      <details class="ajuste-manual">
+        <summary>Ajustar doses manualmente</summary>
+        <div class="form-grade">
+          <label>Dose carbo (U)<input name="doseCarbo" type="number" step="0.01"></label>
+          <label>Correção (U)<input name="doseCorrecao" type="number" step="0.01"></label>
+          <label>Total (U)<input name="doseTotal" type="number" step="0.01"></label>
+        </div>
+      </details>
+      <label class="largo">Observação<textarea name="obs" rows="2" placeholder="Ex.: fez exercício, estava doente, comeu fora…"></textarea></label>
+      <p id="reg-erro" class="erro"></p>
+      <div class="modal-acoes">
+        <button type="button" class="btn perigo" id="btn-excluir" hidden>Excluir</button>
+        <button type="submit" class="btn primario">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal de alimento -->
+  <dialog id="modal-alimento">
+    <form id="form-alimento" method="dialog">
+      <div class="modal-topo"><h3 id="alimento-titulo">Novo alimento</h3><button type="button" class="x" data-fechar aria-label="Fechar">✕</button></div>
+      <div class="form-grade">
+        <label class="largo">Nome<input name="nome" type="text" required placeholder="Ex.: Pão de forma Wickbold"></label>
+        <label>Carboidrato<small>g por 100 (g ou ml)</small><input name="carbo100" type="number" inputmode="decimal" step="0.1" min="0" max="100" required></label>
+        <label>Medida<select name="unidade"><option value="g">gramas (g)</option><option value="ml">mililitros (ml)</option></select></label>
+        <label class="largo">Fonte<small>TACO nº, rótulo da marca…</small><input name="fonte" type="text" placeholder="Rótulo: 25 g carb. em 50 g → 50"></label>
+        <label class="largo">Como ela escreve<small>apelidos separados por vírgula</small><input name="apelidos" type="text" placeholder="pão de forma, pão wickbold"></label>
+      </div>
+      <p class="muted sub">Dica do rótulo: carboidrato da porção ÷ peso da porção × 100. Ex.: 24 g em 50 g → 48.</p>
+      <p id="alimento-erro" class="erro"></p>
+      <div class="modal-acoes">
+        <button type="button" class="btn perigo" id="btn-excluir-alimento" hidden>Excluir</button>
+        <button type="submit" class="btn primario">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal da insulina lenta -->
+  <dialog id="modal-basal">
+    <form id="form-basal" method="dialog">
+      <div class="modal-topo"><h3 id="basal-titulo">Insulina lenta</h3><button type="button" class="x" data-fechar aria-label="Fechar">✕</button></div>
+      <div class="form-grade">
+        <label>Data<input name="data" type="date" required></label>
+        <label>Hora<input name="hora" type="time"></label>
+        <label class="largo">Dose (U)<input name="dose" type="number" inputmode="decimal" step="1" min="1" max="200" required></label>
+        <label class="largo">Observação<input name="obs" type="text" placeholder="Opcional"></label>
+      </div>
+      <p id="basal-erro" class="erro"></p>
+      <div class="modal-acoes">
+        <button type="button" class="btn perigo" id="btn-excluir-basal" hidden>Desmarcar</button>
+        <button type="submit" class="btn primario">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
