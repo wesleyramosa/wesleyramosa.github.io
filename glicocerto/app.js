@@ -469,6 +469,7 @@ function renderConta() {
   const c = Calc.contarCarbo(texto, estado.alimentos);
   const linhas = c.itens.map(i => {
     if (i.status === 'ok') return `<li class="ok"><span>${esc(i.texto)}</span><span class="cc-nome">${esc(i.nome)}${i.carbo100 !== null ? ` · ${fmt(i.carbo100, 1)}/100` : ''}</span><b>${fmt(i.carbo, 1)} g</b></li>`;
+    if (i.status === 'sem-peso') return `<li class="erro-item"><span>${esc(i.texto)}</span><span class="cc-nome">⚠ falta o peso de 1 unidade — escreva em gramas (ex.: 50g ${esc(i.nome.toLowerCase())}) ou cadastre o peso em Alimentos</span><b>?</b></li>`;
     if (i.status === 'sem-qtd') return `<li class="erro-item"><span>${esc(i.texto)}</span><span class="cc-nome">⚠ falta a quantidade (ex.: 40g ${esc(i.nome.toLowerCase())})</span><b>?</b></li>`;
     return `<li class="erro-item"><span>${esc(i.texto)}</span><span class="cc-nome">⚠ não está na tabela — cadastre em Alimentos${/\d/.test(i.texto) ? '' : ' e informe os gramas'}</span><b>?</b></li>`;
   }).join('');
@@ -589,7 +590,7 @@ function renderAlimentos() {
   $('#lista-alimentos').innerHTML = lista.length ? lista.map(a => `
     <button class="alimento" data-alimento="${esc(a.id)}" type="button">
       <span class="al-nome"><b>${esc(a.nome)}</b><small>${esc(a.fonte || '')}</small></span>
-      <span class="al-carbo"><b>${fmt(a.carbo100, 1)} g</b><small>por 100 ${esc(a.unidade)}</small></span>
+      <span class="al-carbo"><b>${fmt(a.carbo100, 1)} g</b><small>por 100 ${esc(a.unidade)}${a.gUnidade ? ` · 1 un = ${fmt(a.gUnidade, 0)} ${esc(a.unidade)}` : ''}</small></span>
     </button>`).join('') : '<div class="vazio">Nenhum alimento encontrado.</div>';
 }
 
@@ -599,7 +600,7 @@ function renderTesteConta() {
   const c = Calc.contarCarbo(t, estado.alimentos);
   const d = Calc.doses(c.completo ? c.total : null, null, estado.config);
   $('#teste-resultado').innerHTML = `<ul>${c.itens.map(i => `<li class="${i.status === 'ok' ? 'ok' : 'erro-item'}"><span>${esc(i.texto)}</span>
-    <span class="cc-nome">${i.status === 'ok' ? esc(i.nome) : i.status === 'sem-qtd' ? '⚠ falta a quantidade' : '⚠ não está na tabela'}</span>
+    <span class="cc-nome">${i.status === 'ok' ? esc(i.nome) : i.status === 'sem-qtd' ? '⚠ falta a quantidade' : i.status === 'sem-peso' ? '⚠ falta o peso de 1 unidade' : '⚠ não está na tabela'}</span>
     <b>${i.carbo !== null ? fmt(i.carbo, 1) + ' g' : '?'}</b></li>`).join('')}</ul>
     <div class="cc-total">${c.completo ? `Total: <b>${fmt(c.total, 1)} g</b> → dose da refeição <b>${fmt(d.doseCarbo)} U</b>` : 'Conta incompleta'}</div>`;
 }
@@ -614,6 +615,7 @@ function abrirAlimento(a) {
   if (a) {
     f.elements.nome.value = a.nome; f.elements.carbo100.value = a.carbo100; f.elements.unidade.value = a.unidade;
     f.elements.fonte.value = a.fonte || ''; f.elements.apelidos.value = (a.apelidos || []).join(', ');
+    f.elements.gUnidade.value = a.gUnidade || '';
   }
   $('#modal-alimento').showModal();
 }

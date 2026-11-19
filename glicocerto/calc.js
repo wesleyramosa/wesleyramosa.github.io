@@ -91,12 +91,16 @@
   const PRATOS = ['sopa', 'torta', 'almondega', 'almondegas', 'fricasse', 'bolo', 'lasanha', 'pizza', 'empada', 'coxinha', 'pastel',
     'panqueca', 'escondidinho', 'farofa', 'pure', 'vitamina', 'suco', 'risoto', 'nhoque', 'macarrao', 'sanduiche', 'lanche', 'mingau', 'pudim', 'doce'];
 
+  // Singular palavra a palavra, para "pães"/"ovos"/"fatias" baterem com "pão"/"ovo"/"fatia".
+  const singular = s => s.split(' ').map(w => w.length < 4 ? w : w.replace(/(a|o)es$/, 'ao').replace(/ns$/, 'm').replace(/([aeiou])s$/, '$1')).join(' ');
+  const limpo = s => singular(norm(s).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim());
+
   function acharAlimento(nome, alimentos) {
-    const n = ' ' + norm(nome).replace(/[^a-z0-9 ]/g, ' ') + ' ';
+    const n = ' ' + limpo(nome) + ' ';
     let melhor = null, apelido = '';
     for (const a of alimentos || []) {
       for (const ap of [a.nome, ...(a.apelidos || [])]) {
-        const x = norm(ap).replace(/[^a-z0-9 ]/g, ' ').trim();
+        const x = limpo(ap);
         if (x && x.length > apelido.length && new RegExp(' ' + escRe(x) + ' ').test(n)) { melhor = a; apelido = x; }
       }
     }
@@ -106,12 +110,13 @@
     const resto = n.split(' com ').slice(1).join(' ');
     if (melhor && resto) {
       const extra = (alimentos || []).some(a => a !== melhor && a.carbo100 >= 5 && [a.nome, ...(a.apelidos || [])]
-        .some(ap => new RegExp(' ' + escRe(norm(ap).replace(/[^a-z0-9 ]/g, ' ').trim()) + ' ').test(' ' + resto.replace(/\//g, ' ') + ' ')));
+        .some(ap => new RegExp(' ' + escRe(limpo(ap)) + ' ').test(' ' + resto.replace(/\//g, ' ') + ' ')));
       if (extra) return null;
     }
     return melhor;
   }
 
+  const NUMEROS = { um: 1, uma: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, meio: 0.5, meia: 0.5 };
   function interpretarItem(txt, alimentos) {
     const t = txt.trim();
     const base = { texto: t, qtd: null, unidade: null, alimentoId: null, nome: null, carbo100: null, carbo: null, fonte: null };
@@ -121,8 +126,18 @@
     let m = t.match(/^(\d+(?:[.,]\d+)?)\s*(g|gr|gramas?|ml)\b\.?\s*(?:de\s+)?(.*)$/i), qtd = null, unidade = null, nome = t;
     if (m) { qtd = Number(m[1].replace(',', '.')); unidade = /ml/i.test(m[2]) ? 'ml' : 'g'; nome = m[3]; }
     else if ((m = t.match(/^(.*?)\s+(\d+(?:[.,]\d+)?)\s*(g|gr|ml)\.?$/i))) { nome = m[1]; qtd = Number(m[2].replace(',', '.')); unidade = /ml/i.test(m[3]) ? 'ml' : 'g'; }
+    // Contagem em unidades/fatias ("2 pães de forma", "1 fatia de pão"): usa o peso de 1 unidade cadastrado no alimento.
+    let unidades = null;
+    if (qtd === null) {
+      const u = norm(t).match(/^(\d+(?:[.,]\d+)?|um|uma|dois|duas|tres|quatro|cinco|meio|meia)\s+(?:(?:fatias?|unidades?|un)\b\.?\s*)?(?:de\s+)?(.+)$/);
+      if (u) { unidades = NUMEROS[u[1]] ?? Number(u[1].replace(',', '.')); nome = u[2]; }
+    }
     const a = acharAlimento(nome, alimentos);
-    Object.assign(base, { qtd, unidade });
+    if (a && unidades !== null) {
+      if (!(a.gUnidade > 0)) return Object.assign(base, { status: 'sem-peso', alimentoId: a.id, nome: a.nome, carbo100: a.carbo100, fonte: a.fonte, unidades });
+      qtd = r2(unidades * a.gUnidade); unidade = a.unidade;
+    }
+    Object.assign(base, { qtd, unidade, unidades });
     if (!a) return Object.assign(base, { status: 'desconhecido' });
     Object.assign(base, { alimentoId: a.id, nome: a.nome, carbo100: a.carbo100, fonte: a.fonte });
     if (qtd === null) return Object.assign(base, { status: a.carbo100 === 0 ? 'ok' : 'sem-qtd', carbo: a.carbo100 === 0 ? 0 : null });
