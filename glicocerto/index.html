@@ -223,6 +223,8 @@
         <label class="largo">Nome<input name="nome" type="text" required placeholder="Ex.: Pão de forma Wickbold"></label>
         <label>Carboidrato<small>g por 100 (g ou ml)</small><input name="carbo100" type="number" inputmode="decimal" step="0.1" min="0" max="100" required></label>
         <label>Medida<select name="unidade"><option value="g">gramas (g)</option><option value="ml">mililitros (ml)</option></select></label>
+        <label class="largo">Carboidrato de 1 unidade/fatia<small>opcional — do rótulo (ex.: 2 fatias = 23 g → 11,5); permite escrever "2 pães"</small><input name="carboUnidade" type="number" inputmode="decimal" step="0.1" min="0" max="200" placeholder="Ex.: 11,5"></label>
+        <label class="largo">Quantas unidades ela come normalmente<small>opcional — se ela escrever sem número, conta essa quantidade</small><input name="porcaoPadrao" type="number" inputmode="decimal" step="0.5" min="0" max="20" placeholder="Ex.: 2"></label>
         <label class="largo">Peso de 1 unidade/fatia<small>opcional — do rótulo; permite escrever "2 pães" ou "1 fatia"</small><input name="gUnidade" type="number" inputmode="decimal" step="0.1" min="0" max="1000" placeholder="Ex.: 25"></label>
         <label class="largo">Fonte<small>TACO nº, rótulo da marca…</small><input name="fonte" type="text" placeholder="Rótulo: 25 g carb. em 50 g → 50"></label>
         <label class="largo">Como ela escreve<small>apelidos separados por vírgula</small><input name="apelidos" type="text" placeholder="pão de forma, pão wickbold"></label>

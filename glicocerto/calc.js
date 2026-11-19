@@ -133,7 +133,11 @@
       if (u) { unidades = NUMEROS[u[1]] ?? Number(u[1].replace(',', '.')); nome = u[2]; }
     }
     const a = acharAlimento(nome, alimentos);
+    // Sem número nenhum: usa a porção de sempre cadastrada (ex.: "pão de forma integral" = 2 fatias).
+    if (a && qtd === null && unidades === null && a.porcaoPadrao > 0 && (a.carboUnidade > 0 || a.gUnidade > 0)) unidades = a.porcaoPadrao;
     if (a && unidades !== null) {
+      // Carboidrato de 1 unidade direto do rótulo (ex.: 2 fatias = 23 g → 11,5) vale mais que o peso.
+      if (a.carboUnidade > 0) return Object.assign(base, { status: 'ok', alimentoId: a.id, nome: a.nome, carbo100: a.carbo100, fonte: a.fonte, unidades, carbo: r2(unidades * a.carboUnidade) });
       if (!(a.gUnidade > 0)) return Object.assign(base, { status: 'sem-peso', alimentoId: a.id, nome: a.nome, carbo100: a.carbo100, fonte: a.fonte, unidades });
       qtd = r2(unidades * a.gUnidade); unidade = a.unidade;
     }

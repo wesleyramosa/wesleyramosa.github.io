@@ -590,7 +590,7 @@ function renderAlimentos() {
   $('#lista-alimentos').innerHTML = lista.length ? lista.map(a => `
     <button class="alimento" data-alimento="${esc(a.id)}" type="button">
       <span class="al-nome"><b>${esc(a.nome)}</b><small>${esc(a.fonte || '')}</small></span>
-      <span class="al-carbo"><b>${fmt(a.carbo100, 1)} g</b><small>por 100 ${esc(a.unidade)}${a.gUnidade ? ` · 1 un = ${fmt(a.gUnidade, 0)} ${esc(a.unidade)}` : ''}</small></span>
+      <span class="al-carbo"><b>${fmt(a.carbo100, 1)} g</b><small>por 100 ${esc(a.unidade)}${a.carboUnidade ? ` · 1 un = ${fmt(a.carboUnidade, 1)} g carb` : ''}${a.gUnidade ? ` · 1 un = ${fmt(a.gUnidade, 0)} ${esc(a.unidade)}` : ''}</small></span>
     </button>`).join('') : '<div class="vazio">Nenhum alimento encontrado.</div>';
 }
 
@@ -615,7 +615,7 @@ function abrirAlimento(a) {
   if (a) {
     f.elements.nome.value = a.nome; f.elements.carbo100.value = a.carbo100; f.elements.unidade.value = a.unidade;
     f.elements.fonte.value = a.fonte || ''; f.elements.apelidos.value = (a.apelidos || []).join(', ');
-    f.elements.gUnidade.value = a.gUnidade || '';
+    f.elements.gUnidade.value = a.gUnidade || ''; f.elements.carboUnidade.value = a.carboUnidade || ''; f.elements.porcaoPadrao.value = a.porcaoPadrao || '';
   }
   $('#modal-alimento').showModal();
 }
