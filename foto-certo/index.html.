@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miquele Felipe Fotografia</title>
+<meta name="description" content="Fotografia de festas infantis, bebês, ensaios e produtos em Lavrinhas/SP e região.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Outfit:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: festas de criança, carinho e alegria, sem exagero
+   IDEA   um álbum de festa: capa clara, fotos grandes, etiqueta com o nome
+   PICTURE a foto de festa grande na Home e a própria galeria no evento
+   COLOUR branco, rosa-chá em faixas, framboesa para o que importa
+   TYPE   Allura só na assinatura; Outfit nos títulos; Nunito Sans no texto
+   LAYOUT laptop: título à esquerda e foto alta à direita; celular: empilha */
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#1b1517);--ink:light-dark(#2a2022,#f6ecee);--soft:light-dark(#6b5a5e,#c9b6ba);
+--blush:light-dark(#fbe9ec,#2c2024);--blush2:light-dark(#f6d6dc,#3a2a2f);--rose:light-dark(#c2356a,#f07ea6);--roseInk:light-dark(#ffffff,#1b1517);
+--line:light-dark(#efdfe2,#3d2f33);--card:light-dark(#ffffff,#231b1e);--ok:light-dark(#1f7a55,#6fd3a7);--wa:#1fa855}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--rose)}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px}
+p{margin:0 0 1em}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.demo{background:var(--ink);color:var(--bg);font-size:14px;padding:8px max(5vw,16px);text-align:center}
+.demo b{color:light-dark(#ffd0de,#c2356a)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1290px;margin:0 auto}
+.logo{display:flex;flex-direction:column;line-height:1;text-decoration:none;color:var(--ink);margin-right:auto}
+.logo span{font-family:Allura,cursive;font-size:34px}
+.logo small{font-size:12px;letter-spacing:.02em;color:var(--soft);margin-top:-2px;padding-left:6px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:600;font-size:15px}
+nav a[aria-current=page]{background:var(--blush)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:0;font:700 15px/1 "Nunito Sans",sans-serif;cursor:pointer;text-decoration:none;background:var(--rose);color:var(--roseInk)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.wa{background:var(--wa);color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--rose) 60%,transparent);outline-offset:2px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.view{display:none}.view.on{display:block}
+/* Home */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .ph{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/4.6;background:var(--blush)}
+.hero .ph img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:16px;bottom:16px;background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 2px 0 var(--line)}
+.lead{font-size:18px;color:var(--soft);max-width:34em}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;color:var(--soft);font-size:15px}
+.facts b{display:block;color:var(--ink);font:600 22px Outfit,sans-serif}
+.pink{background:var(--blush)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.port img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px}
+.port{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.port img:first-child{grid-row:span 2;aspect-ratio:auto;height:100%}
+.ev{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.ev img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.ev .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ev .meta{color:var(--soft);font-size:14px}
+.ev .btn{margin-top:auto;align-self:flex-start}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--blush2);color:var(--ink)}
+.chip.off{background:var(--line);color:var(--soft)}
+/* Serviços */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.svc article{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.svc img{width:150px;height:150px;object-fit:cover;border-radius:14px}
+.svc ul{margin:0 0 12px;padding-left:18px;color:var(--soft);font-size:15px}
+/* Sobre */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.about img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.note{font-size:13px;color:var(--soft)}
+/* Agenda */
+.ag{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.month{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.month h3{text-transform:capitalize;margin-bottom:10px}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.dow span{font-size:12px;color:var(--soft);font-weight:700}
+.days button{aspect-ratio:1/1;border:0;border-radius:12px;background:transparent;color:var(--ink);font:600 15px "Nunito Sans",system-ui,sans-serif;cursor:pointer;min-height:36px}
+.days button.we{background:var(--blush)}
+.days button.busy{background:var(--line);color:var(--soft);text-decoration:line-through;cursor:not-allowed}
+.days button.pre{background:light-dark(#fff1c9,#4a3d1c);cursor:not-allowed}
+.days button.sel{background:var(--rose);color:var(--roseInk)}
+.days button:disabled:not(.busy):not(.pre){color:color-mix(in srgb,var(--soft) 45%,transparent);cursor:default;background:transparent}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:12px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+form label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;font:16px "Nunito Sans",system-ui,sans-serif;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:80px}
+.msg{padding:12px 14px;border-radius:14px;background:light-dark(#e6f6ee,#173a2b);color:var(--ok);font-weight:600;margin-top:12px}
+.err{color:light-dark(#b3261e,#ff9a91);font-weight:700;font-size:14px;margin-top:8px}
+/* Evento */
+.gate{max-width:460px;margin:0 auto;text-align:center}
+.gate img{border-radius:22px;aspect-ratio:16/9;object-fit:cover;width:100%;margin-bottom:18px}
+.gate form{text-align:left}
+.evhead{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.pill{background:var(--blush);border-radius:14px;padding:10px 14px;font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.tabs button{flex:none;border:0;border-radius:999px;padding:10px 16px;min-height:44px;font:700 14px "Nunito Sans",system-ui,sans-serif;background:var(--blush);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.ph2{position:relative;border-radius:16px;overflow:hidden;background:var(--blush);aspect-ratio:4/3;cursor:zoom-in;user-select:none}
+.ph2 img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.wm{position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='150'><text x='10' y='90' transform='rotate(-22 120 75)' font-family='Georgia' font-style='italic' font-size='26' fill='white' fill-opacity='.55'>Miquele Felipe</text></svg>");}
+.ph2 .add{position:absolute;right:8px;bottom:8px;border:0;border-radius:999px;min-height:40px;padding:8px 14px;font:700 14px "Nunito Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);cursor:pointer;box-shadow:0 1px 0 var(--line)}
+.ph2 .add.in{background:var(--rose);color:var(--roseInk)}
+.ph2 .num{position:absolute;left:8px;top:8px;font-size:12px;font-weight:700;background:rgba(0,0,0,.45);color:#fff;border-radius:8px;padding:2px 8px}
+.ph2 .done{position:absolute;left:8px;bottom:8px;font-size:12px;font-weight:700;background:var(--ok);color:#fff;border-radius:8px;padding:4px 8px}
+.cartbar{position:sticky;bottom:12px;z-index:15;margin-top:18px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;background:var(--ink);color:var(--bg);border-radius:18px;padding:12px 16px}
+.cartbar b{font:600 20px Outfit,system-ui,sans-serif;white-space:nowrap}
+/* Modais */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,12,15,.72);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.box{background:var(--bg);color:var(--ink);border-radius:22px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:22px}
+.lb{max-width:1100px;background:#111;color:#fff;padding:12px}
+.lb .pic{position:relative;border-radius:12px;overflow:hidden}
+.lb img{width:100%;max-height:70vh;object-fit:contain;background:#000}
+.lb .ctl{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 4px 4px}
+.lb .btn.line{color:#fff;box-shadow:inset 0 0 0 1.5px #555}
+.lb small{color:#bbb}
+.x{float:right;border:0;background:transparent;color:inherit;font-size:28px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.items{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.items li{display:flex;gap:10px;align-items:center}
+.items img{width:64px;height:48px;object-fit:cover;border-radius:8px}
+.items li span{flex:1}
+.items button{border:0;background:transparent;color:var(--soft);cursor:pointer;min-height:44px;min-width:44px;font-size:20px}
+.tot{display:flex;justify-content:space-between;font:600 20px Outfit,system-ui,sans-serif;border-top:1px solid var(--line);padding-top:12px}
+.pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.pay label{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:0;cursor:pointer}
+.pay input{width:auto}
+.qr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;background:var(--blush);border-radius:16px;padding:14px;margin:12px 0}
+.qr svg{width:150px;height:150px;background:#fff;border-radius:10px}
+.got{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:12px 0}
+.got a img{border-radius:10px;aspect-ratio:4/3;object-fit:cover}
+.wapre{background:light-dark(#dcf8c6,#1d3b2a);color:var(--ink);border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:15px;white-space:pre-line}
+/* Painel */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--blush);border-radius:18px;padding:16px}
+.kpi b{display:block;font:600 30px Outfit,system-ui,sans-serif;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft)}
+td.n{text-align:right;white-space:nowrap}
+.mini{min-height:36px;padding:6px 12px;font-size:13px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.fab svg{width:30px;height:30px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px}
+footer a{color:var(--ink)}
+@media(max-width:860px){.hero,.about,.ag{grid-template-columns:minmax(0,1fr)}.hero .ph{aspect-ratio:4/3}.svc{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){header .bar{gap:6px 12px}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;order:3;margin:0 -4px}nav a{flex:none}#waTop{min-height:38px;padding:8px 14px}body.ev-on .fab{display:none}.grid3,.months{grid-template-columns:minmax(0,1fr)}.port{grid-template-columns:repeat(2,minmax(0,1fr))}.port img:first-child{grid-row:auto;aspect-ratio:1/1}.svc article{grid-template-columns:96px minmax(0,1fr)}.svc img{width:96px;height:96px}nav a{padding:8px 10px;font-size:14px}.qr{grid-template-columns:minmax(0,1fr)}.qr svg{margin:0 auto}footer .wrap{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.ph2 .add{font-size:12px;padding:6px 10px;min-height:36px}}
+@media(prefers-reduced-motion:no-preference){.ph2 img{transition:transform .4s}.ph2:hover img{transform:scale(1.04)}}
+</style>
+</head>
+<body>
+<div class="demo">Demonstração do <b>Foto-certo</b> para Miquele Felipe Fotografia · fotos ilustrativas do Unsplash · pagamentos simulados · senha da festa de teste: <b>ALICE10</b></div>
+<header><div class="bar">
+<a class="logo" href="#inicio"><span>Miquele Felipe</span><small>fotografia</small></a>
+<nav aria-label="Menu">
+<a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#sobre">Quem sou eu</a><a href="#agenda">Agenda</a><a href="#eventos">Eventos</a>
+</nav>
+<a class="btn wa" id="waTop" href="#" target="_blank" rel="noopener">WhatsApp</a>
+</div></header>
+
+<main>
+<!-- INÍCIO -->
+<section class="view" data-v="inicio">
+<div class="band"><div class="wrap hero">
+<div>
+<h1>Fotografando emoções reais</h1>
+<p class="lead">Festas infantis, bebês, ensaios e fotos de produto em Lavrinhas e região. Cada festa ganha uma galeria própria, protegida por senha, para a família e os convidados.</p>
+<div class="row"><a class="btn" href="#agenda">Agendar minha festa</a><a class="btn line js-wa" href="#" target="_blank" rel="noopener" data-msg="Olá, Miquele! Vi seu site e quero um orçamento.">Pedir orçamento</a></div>
+<div class="facts"><div><b>Lavrinhas/SP</b>e região</div><div><b>Fins de semana</b>festas e eventos</div><div><b>Galeria online</b>com senha por festa</div></div>
+</div>
+<div class="ph"><img id="heroImg" alt="Balões em tons pastel numa decoração de festa"><div class="tag">Decoração e detalhes, do começo ao parabéns</div></div>
+</div></div>
+<div class="band pink"><div class="wrap">
+<div class="evhead"><div><h2>Portfólio</h2><p class="lead" style="margin:0">Alguns momentos de festas, bebês e ensaios.</p></div><a class="btn line" href="#servicos">Ver serviços</a></div>
+<div class="port" id="port"></div>
+</div></div>
+<div class="band"><div class="wrap">
+<div class="evhead"><div><h2>Festas recentes</h2><p class="lead" style="margin:0">Recebeu o link e a senha da dona da festa? Entre na galeria e escolha suas fotos.</p></div><a class="btn line" href="#eventos">Todos os eventos</a></div>
+<div class="grid3" id="evHome"></div>
+</div></div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="view" data-v="servicos"><div class="band"><div class="wrap">
+<h1>Serviços</h1>
+<p class="lead">Cada cobertura é combinada com você. Para saber valores e datas, chame no WhatsApp.</p>
+<div class="svc" id="svc"></div>
+</div></div></section>
+
+<!-- SOBRE -->
+<section class="view" data-v="sobre"><div class="band"><div class="wrap about">
+<img id="aboutImg" alt="Fotógrafa segurando a câmera">
+<div>
+<h1>Quem sou eu</h1>
+<p class="lead">Oi, eu sou a Miquele. Fotografo em Lavrinhas e região, com foco em festas infantis, bebês, ensaios e produtos.</p>
+<p>Meu trabalho é registrar o que acontece de verdade: a criança vendo o bolo pela primeira vez, a avó que se emociona no parabéns, a bagunça boa das brincadeiras. Depois, cada família recebe uma galeria online organizada por momentos da festa.</p>
+<p>Os convidados também podem entrar na galeria com a senha da festa e comprar as fotos em que aparecem, com entrega direto no WhatsApp.</p>
+<p class="note">Texto de exemplo para a demonstração: a Miquele revisa e escreve a versão dela. Foto ilustrativa.</p>
+<div class="row" style="margin-top:16px"><a class="btn js-wa" href="#" target="_blank" rel="noopener" data-msg="Olá, Miquele! Vi seu site e quero conversar sobre uma cobertura.">Falar comigo no WhatsApp</a><a class="btn line" href="https://www.instagram.com/miquelefelipefotografia/" target="_blank" rel="noopener">@miquelefelipefotografia</a></div>
+</div>
+</div></div></section>
+
+<!-- AGENDA -->
+<section class="view" data-v="agenda"><div class="band"><div class="wrap">
+<h1>Agenda</h1>
+<p class="lead">Escolha uma data livre e envie o pedido. A Miquele confirma pelo WhatsApp; a data só fica reservada depois da confirmação.</p>
+<div class="ag">
+<div><div class="months" id="months"></div>
+<div class="legend"><span><i style="background:var(--blush)"></i>fim de semana livre</span><span><i style="background:var(--line)"></i>ocupado</span><span><i style="background:light-dark(#fff1c9,#4a3d1c)"></i>pré-reserva</span></div>
+<p class="note" style="margin-top:8px">Datas ocupadas de exemplo.</p></div>
+<div class="panel" id="agForm">
+<h3 id="agTitle">Escolha uma data no calendário</h3>
+<form id="fAg" hidden>
+<label for="agNome">Seu nome</label><input id="agNome" required autocomplete="name">
+<label for="agWa">WhatsApp</label><input id="agWa" required inputmode="tel" placeholder="(12) 99999-0000" autocomplete="tel">
+<label for="agTipo">Tipo de evento</label><select id="agTipo"><option>Festa infantil</option><option>Acompanhamento de bebê / smash the cake</option><option>Ensaio</option><option>Fotos de produto</option><option>Outro</option></select>
+<label for="agLocal">Local e horário</label><input id="agLocal" placeholder="Buffet, cidade, horário">
+<label for="agObs">Observações</label><textarea id="agObs" placeholder="Tema da festa, idade, número de convidados"></textarea>
+<div class="row" style="margin-top:14px"><button class="btn" type="submit">Enviar pedido de reserva</button></div>
+</form>
+<div id="agOk"></div>
+</div>
+</div>
+</div></div></section>
+
+<!-- EVENTOS -->
+<section class="view" data-v="eventos"><div class="band"><div class="wrap">
+<h1>Eventos</h1>
+<p class="lead">As fotos de cada festa ficam fechadas por senha. Quem envia o link e a senha é a dona da festa.</p>
+<div class="grid3" id="evList"></div>
+</div></div></section>
+
+<!-- EVENTO -->
+<section class="view" data-v="evento"><div class="band"><div class="wrap" id="evBox"></div></div></section>
+
+<!-- PAINEL -->
+<section class="view" data-v="painel"><div class="band"><div class="wrap" id="painel"></div></div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<div><div class="logo" style="margin:0 0 8px"><span>Miquele Felipe</span><small>fotografia</small></div>
+<p>Lavrinhas/SP · WhatsApp (12) 99119-5993<br><a href="https://www.instagram.com/miquelefelipefotografia/" target="_blank" rel="noopener">Instagram</a> · <a href="#painel">Área da fotógrafa</a></p>
+<p>Sistema Foto-certo · demonstração</p></div>
+<div><p><b>Fotos ilustrativas</b> do <a href="https://unsplash.com/?utm_source=foto_certo&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a>, por <span id="credits"></span>.</p></div>
+</div></footer>
+
+<a class="fab js-wa" href="#" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp" data-msg="Olá, Miquele! Vim pelo site."><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9.9 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<div class="modal" id="mLb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><div class="box lb" id="lbBox"></div></div>
+<div class="modal" id="mPay" role="dialog" aria-modal="true" aria-label="Pagamento"><div class="box" id="payBox"></div></div>
+
+<script>
+{
+const WA='5512991195993';
+const U=(id,w)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=72`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const store={get(k,d){try{const v=localStorage.getItem('fc_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('fc_'+k,JSON.stringify(v))}catch(e){}}};
+const wa=msg=>`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+
+const P=[
+['photo-1531956531700-dc0ee0f1f9a5','Decoração','Lidya Nada'],
+['photo-1578922864601-79dcc7cbcea9','Decoração','Robert Anderson'],
+['photo-1765946025847-b2821cc25995','Decoração','Jonathan Borba'],
+['photo-1780586383023-102780a48b32','Decoração','Jonathan Borba'],
+['photo-1780586383003-7a8bb9375ae9','Decoração','Jonathan Borba'],
+['photo-1559553156-2e97137af16f','Decoração','Tuva Mathilde Løland'],
+['photo-1608790672275-309c02d888ff','Parabéns','Nathan Dumlao'],
+['photo-1516668557604-c8e814fdb184','Parabéns','Jorge Ibanez'],
+['photo-1714978444614-7a197c2309ee','Parabéns','Vitaly Gariev'],
+['photo-1688632107202-7902806ff3d4','Parabéns','Edvinas Ivanovas'],
+['photo-1545696563-af8f6ec2295a','Parabéns','Aneta Pawlik'],
+['photo-1530103862676-de8c9debad1d','Brincadeiras','Adi Goldstein'],
+['photo-1765947377925-941c12c84331','Brincadeiras','Samuel Lopez Cruz'],
+['photo-1765947390303-a1eec15447f4','Brincadeiras','Samuel Lopez Cruz'],
+['photo-1765947381072-87b78243b759','Brincadeiras','Samuel Lopez Cruz'],
+['photo-1509666537727-9154b6962292','Brincadeiras','Victoria Rodriguez'],
+['photo-1767902012640-b674176019f7','Brincadeiras','Opus Form'],
+['photo-1792775787509-9fd9e8fb4d38','Família','Stefan Vibes'],
+['photo-1627764927037-a4c3b80b6bb7','Família','Jay Chen'],
+['photo-1790757089107-e61909bfc231','Família','Vidak']
+].map((p,i)=>({n:i+1,id:p[0],a:p[1],c:p[2]}));
+const SITE={hero:['photo-1787319313547-9e5efaaa11ef','Rodrigo Rodrigues'],about:['photo-1549981832-2ba2ee913334','Noémi Macavei-Katócz'],baby:['photo-1566004100631-35d015d6a491','Jonathan Borba'],ensaio:['photo-1783199046069-207413b22d15','Achraf Talha'],produto:['photo-1767479003771-04aff4ba6d83','Adi Albulescu']};
+
+const baseEvents=[
+{slug:'alice',nome:'Aniversário da Alice',sub:'5 anos',data:'21/11/2026',ate:'08/12/2026',senha:'ALICE10',preco:10,capa:'photo-1765946025847-b2821cc25995',dona:'Fernanda (mãe da Alice)',fotos:P.map(p=>p.n),ativo:true},
+{slug:'theo',nome:'Aniversário do Theo',sub:'1 ano',data:'14/11/2026',ate:'01/12/2026',senha:'THEO-DEMO',preco:10,capa:'photo-1578922864601-79dcc7cbcea9',dona:'Mãe do Theo',fotos:[],ativo:true,vazio:true},
+{slug:'sofia',nome:'Festa da Sofia',sub:'7 anos',data:'31/10/2026',ate:'15/11/2026',senha:'SOFIA-DEMO',preco:10,capa:'photo-1780586383003-7a8bb9375ae9',dona:'Mãe da Sofia',fotos:[],ativo:false}
+];
+let events=baseEvents.concat(store.get('events',[]));
+let st=Object.assign({unlocked:[],guest:null,cart:[],bought:[],orders:[],agenda:[],painel:false},{unlocked:store.get('unlocked',[]),guest:store.get('guest',null),cart:store.get('cart',[]),bought:store.get('bought',[]),orders:store.get('orders',[]),agenda:store.get('agenda',[]),painel:store.get('painel',false)});
+const save=()=>{for(const k of ['unlocked','guest','cart','bought','orders','agenda','painel'])store.set(k,st[k])};
+const ev=s=>events.find(e=>e.slug===s);
+const photo=n=>P.find(p=>p.n===n);
+
+// links de WhatsApp e créditos
+document.getElementById('waTop').href=wa('Olá, Miquele! Vim pelo seu site.');
+document.querySelectorAll('.js-wa').forEach(a=>a.href=wa(a.dataset.msg||'Olá, Miquele!'));
+document.getElementById('credits').textContent=[...new Set(P.map(p=>p.c).concat(Object.values(SITE).map(s=>s[1])))].join(', ');
+document.getElementById('heroImg').src=U(SITE.hero[0],1000);
+document.getElementById('aboutImg').src=U(SITE.about[0],800);
+
+// portfólio e serviços
+const portIds=['photo-1608790672275-309c02d888ff',SITE.baby[0],SITE.ensaio[0],'photo-1780586383023-102780a48b32',SITE.produto[0]];
+document.getElementById('port').innerHTML=portIds.map(id=>`<img loading="lazy" src="${U(id,700)}" alt="Foto do portfólio">`).join('');
+const SV=[
+['Festa infantil','photo-1765946025847-b2821cc25995',['Decoração e detalhes antes dos convidados','Brincadeiras, parabéns e família','Galeria online com senha para os convidados'],'Olá, Miquele! Quero orçamento para uma festa infantil.'],
+['Bebês e smash the cake',SITE.baby[0],['Acompanhamento mês a mês','Smash the cake com cenário','Fotos em casa ou em estúdio'],'Olá, Miquele! Quero orçamento para fotos de bebê.'],
+['Ensaios',SITE.ensaio[0],['Ensaio feminino e família','Locações ao ar livre na região','Direção de poses do começo ao fim'],'Olá, Miquele! Quero orçamento para um ensaio.'],
+['Fotos de produto',SITE.produto[0],['Doces, artesanato e moda','Fotos para Instagram e cardápio','Cenário montado para a sua marca'],'Olá, Miquele! Quero orçamento para fotos de produto.']
+];
+document.getElementById('svc').innerHTML=SV.map(s=>`<article><img loading="lazy" src="${U(s[1],400)}" alt=""><div><h3>${s[0]}</h3><ul>${s[2].map(i=>`<li>${i}</li>`).join('')}</ul><a class="btn mini" href="${wa(s[3])}" target="_blank" rel="noopener">Pedir orçamento</a></div></article>`).join('');
+
+// cartões de evento
+const evCard=e=>`<div class="ev"><img loading="lazy" src="${U(e.capa,700)}" alt="Decoração da festa"><div class="in"><span>${e.ativo?'<span class="chip">Fotos até '+esc(e.ate)+'</span>':'<span class="chip off">Prazo encerrado</span>'}</span><h3>${esc(e.nome)} · ${esc(e.sub)}</h3><div class="meta">${esc(e.data)} · ${e.fotos.length?e.fotos.length+' fotos':'galeria em preparação'}</div>${e.ativo?`<a class="btn" href="#evento-${esc(e.slug)}">Entrar com senha</a>`:`<span class="btn line" aria-disabled="true">Galeria encerrada</span>`}</div></div>`;
+const renderEvents=()=>{const vis=events.filter(e=>!e.oculto);document.getElementById('evHome').innerHTML=vis.slice(0,3).map(evCard).join('');document.getElementById('evList').innerHTML=vis.map(evCard).join('')};
+renderEvents();
+
+// agenda
+const busyBase=['2026-12-05','2026-12-12','2026-12-19','2027-01-09','2027-01-16','2027-01-23'];
+let agSel=null;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const brDate=s=>s.split('-').reverse().join('/');
+function renderAgenda(){
+ const today=new Date();today.setHours(0,0,0,0);
+ const confirmed=st.agenda.filter(a=>a.status==='confirmada').map(a=>a.data);
+ const pre=st.agenda.filter(a=>a.status==='pre_reserva').map(a=>a.data);
+ const out=[];
+ for(let m=0;m<2;m++){
+  const first=new Date(today.getFullYear(),today.getMonth()+1+m,1);
+  const name=first.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  const days=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+  let cells='';for(let i=0;i<first.getDay();i++)cells+='<span></span>';
+  for(let d=1;d<=days;d++){const dt=new Date(first.getFullYear(),first.getMonth(),d);const k=iso(dt);const we=dt.getDay()===0||dt.getDay()===6;
+   const busy=busyBase.includes(k)||confirmed.includes(k);const isPre=pre.includes(k);
+   const cls=[we?'we':'',busy?'busy':'',isPre?'pre':'',agSel===k?'sel':''].join(' ');
+   cells+=`<button type="button" class="${cls}" data-d="${k}" ${busy||isPre||dt<today?'disabled':''} aria-label="${d} de ${name}${busy?', ocupado':isPre?', pré-reserva':''}">${d}</button>`;}
+  out.push(`<div class="month"><h3>${name}</h3><div class="dow">${['D','S','T','Q','Q','S','S'].map(x=>`<span>${x}</span>`).join('')}</div><div class="days">${cells}</div></div>`);
+ }
+ document.getElementById('months').innerHTML=out.join('');
+}
+document.getElementById('months').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b||b.disabled)return;agSel=b.dataset.d;renderAgenda();
+ document.getElementById('agTitle').textContent='Pedido de reserva para '+new Date(agSel+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+ document.getElementById('fAg').hidden=false;document.getElementById('agOk').innerHTML='';
+ if(st.guest){document.getElementById('agNome').value=st.guest.nome;document.getElementById('agWa').value=st.guest.wa}});
+document.getElementById('fAg').addEventListener('submit',e=>{e.preventDefault();
+ const r={id:Date.now(),data:agSel,nome:agNome.value.trim(),wa:agWa.value.trim(),tipo:agTipo.value,local:agLocal.value.trim(),obs:agObs.value.trim(),status:'pre_reserva',origem:st.bought.length?'Convidada que comprou fotos':'Site'};
+ st.agenda.push(r);save();const msg=`Olá, Miquele! Fiz um pedido de reserva pelo site.\nData: ${brDate(r.data)}\nEvento: ${r.tipo}\nLocal: ${r.local||'a combinar'}\nNome: ${r.nome}`;
+ e.target.hidden=true;e.target.reset();agSel=null;renderAgenda();
+ document.getElementById('agTitle').textContent='Pedido enviado';
+ document.getElementById('agOk').innerHTML=`<div class="msg">Pré-reserva registrada para ${brDate(r.data)}. A Miquele recebe o pedido no painel e confirma com você.</div><p style="margin-top:12px"><a class="btn wa" href="${wa(msg)}" target="_blank" rel="noopener">Avisar também no WhatsApp</a></p>`;});
+
+// evento
+let album='Todas',lbIdx=0,curEv=null;
+function renderEvento(slug){
+ const e=ev(slug),box=document.getElementById('evBox');curEv=e;
+ if(!e){box.innerHTML='<h1>Evento não encontrado</h1><p><a href="#eventos">Ver eventos</a></p>';return}
+ if(!e.ativo){box.innerHTML=`<div class="gate"><img src="${U(e.capa,900)}" alt=""><h1>${esc(e.nome)}</h1><p class="lead">O prazo desta galeria terminou em ${esc(e.ate)} e as fotos foram apagadas.</p><a class="btn js-wa2" href="${wa('Olá, Miquele! Queria falar sobre as fotos de '+e.nome+'.')}" target="_blank" rel="noopener">Falar com a Miquele</a></div>`;return}
+ if(!st.unlocked.includes(slug)){
+  box.innerHTML=`<div class="gate"><img src="${U(e.capa,900)}" alt="Decoração da festa"><h1>${esc(e.nome)}</h1><p class="lead">${esc(e.sub)} · ${esc(e.data)}</p><form id="fGate"><label for="gSenha">Senha da festa</label><input id="gSenha" autocomplete="off" required placeholder="Enviada pela dona da festa"><div id="gErr" class="err" role="alert"></div><button class="btn" style="margin-top:14px;width:100%">Entrar na galeria</button></form><p class="note" style="margin-top:14px">As fotos ficam disponíveis até ${esc(e.ate)}.</p></div>`;
+  document.getElementById('fGate').addEventListener('submit',f=>{f.preventDefault();const v=gSenha.value.trim().toUpperCase();
+   if(v===e.senha){st.unlocked.push(slug);save();renderEvento(slug)}else{gErr.textContent='Senha incorreta. Confira a mensagem que a dona da festa enviou.'}});
+  return}
+ if(!st.guest){
+  box.innerHTML=`<div class="gate"><h1>Quase lá</h1><p class="lead">Informe seu nome e WhatsApp. É para lá que as fotos compradas são enviadas.</p><form id="fGuest"><label for="gNome">Seu nome</label><input id="gNome" required autocomplete="name"><label for="gWa">WhatsApp</label><input id="gWa" required inputmode="tel" placeholder="(12) 99999-0000" autocomplete="tel"><label style="display:flex;gap:8px;font-weight:400;align-items:flex-start"><input type="checkbox" required style="width:auto;margin-top:4px"> Concordo com o uso dos meus dados só para entrega das fotos e avisos desta festa.</label><button class="btn" style="margin-top:14px;width:100%">Ver as fotos</button></form></div>`;
+  document.getElementById('fGuest').addEventListener('submit',f=>{f.preventDefault();st.guest={nome:gNome.value.trim(),wa:gWa.value.trim()};save();renderEvento(slug)});
+  return}
+ if(!e.fotos.length){box.innerHTML=`<div class="gate"><h1>${esc(e.nome)}</h1><p class="lead">A Miquele ainda está tratando as fotos desta festa. Você recebe um aviso no WhatsApp quando a galeria abrir.</p><a class="btn line" href="#evento-alice">Ver a festa de demonstração</a></div>`;return}
+ const albums=['Todas',...new Set(e.fotos.map(n=>photo(n).a))];
+ const list=e.fotos.map(photo).filter(p=>album==='Todas'||p.a===album);
+ box.innerHTML=`<div class="evhead"><div><span class="chip">Fotos até ${esc(e.ate)}</span><h1 style="margin-top:8px">${esc(e.nome)} · ${esc(e.sub)}</h1><p class="lead" style="margin:0">Olá, ${esc(st.guest.nome.split(' ')[0])}! Toque numa foto para ampliar. Cada foto custa ${brl(e.preco)}.</p></div><div class="pill">${e.fotos.length} fotos · ${esc(e.data)}</div></div>
+ <div class="tabs" role="toolbar" aria-label="Momentos da festa">${albums.map(a=>`<button type="button" data-al="${esc(a)}" aria-pressed="${a===album}">${esc(a)}${a!=='Todas'?' ('+e.fotos.filter(n=>photo(n).a===a).length+')':''}</button>`).join('')}</div>
+ <div class="gal">${list.map(p=>{const inC=st.cart.includes(p.n),own=st.bought.includes(p.n);return `<div class="ph2" data-n="${p.n}" oncontextmenu="return false"><img loading="lazy" src="${U(p.id,520)}" alt="Foto ${p.n} – ${esc(p.a)}" draggable="false">${own?'':'<div class="wm"></div>'}<span class="num">${String(p.n).padStart(2,'0')}</span>${own?'<span class="done">Comprada</span>':`<button type="button" class="add ${inC?'in':''}" data-add="${p.n}">${inC?'No carrinho ✓':'+ '+brl(e.preco)}</button>`}</div>`}).join('')}</div>
+ ${st.bought.length?`<div class="panel" style="margin-top:18px"><h3>Gostou das fotos?</h3><p style="margin:0 0 12px">A Miquele também fotografa a sua festa. Veja as datas livres na agenda.</p><a class="btn" href="#agenda">Agendar o meu evento</a></div>`:''}
+ <div class="cartbar"><span>${st.cart.length?st.cart.length+(st.cart.length>1?' fotos':' foto')+' no carrinho':'Nenhuma foto no carrinho'}</span><b>${brl(st.cart.length*e.preco)}</b><button type="button" class="btn" id="goPay" ${st.cart.length?'':'disabled'}>Ir para o pagamento</button></div>`;
+}
+document.getElementById('evBox').addEventListener('click',e=>{
+ const al=e.target.closest('[data-al]');if(al){album=al.dataset.al;renderEvento(curEv.slug);return}
+ const ad=e.target.closest('[data-add]');if(ad){toggleCart(+ad.dataset.add);return}
+ if(e.target.closest('#goPay')){openPay();return}
+ const ph=e.target.closest('.ph2');if(ph){openLb(+ph.dataset.n)}
+});
+function toggleCart(n){const i=st.cart.indexOf(n);i<0?st.cart.push(n):st.cart.splice(i,1);save();renderEvento(curEv.slug);if(document.getElementById('mLb').classList.contains('on'))openLb(n)}
+
+// ampliar foto
+function visList(){return curEv.fotos.map(photo).filter(p=>album==='Todas'||p.a===album)}
+function openLb(n){const L=visList();lbIdx=L.findIndex(p=>p.n===n);const p=L[lbIdx];const own=st.bought.includes(p.n),inC=st.cart.includes(p.n);
+ document.getElementById('lbBox').innerHTML=`<button class="x" type="button" data-close aria-label="Fechar">×</button><div class="pic" oncontextmenu="return false"><img src="${U(p.id,1400)}" alt="Foto ${p.n}" draggable="false">${own?'':'<div class="wm"></div>'}</div><div class="ctl"><div><b>Foto ${String(p.n).padStart(2,'0')}</b> · ${esc(p.a)}<br><small>Foto ilustrativa: ${esc(p.c)} / Unsplash</small></div><div class="row"><button type="button" class="btn line" data-nav="-1" aria-label="Foto anterior">‹</button>${own?'<span class="chip">Comprada</span>':`<button type="button" class="btn" data-add="${p.n}">${inC?'Tirar do carrinho':'Adicionar · '+brl(curEv.preco)}</button>`}<button type="button" class="btn line" data-nav="1" aria-label="Próxima foto">›</button></div></div>`;
+ document.getElementById('mLb').classList.add('on')}
+document.getElementById('mLb').addEventListener('click',e=>{
+ if(e.target.id==='mLb'||e.target.closest('[data-close]')){e.currentTarget.classList.remove('on');return}
+ const nv=e.target.closest('[data-nav]');if(nv){const L=visList();lbIdx=(lbIdx+ +nv.dataset.nav+L.length)%L.length;openLb(L[lbIdx].n);return}
+ const ad=e.target.closest('[data-add]');if(ad)toggleCart(+ad.dataset.add)});
+document.addEventListener('keydown',e=>{const lb=document.getElementById('mLb');
+ if(e.key==='Escape'){lb.classList.remove('on');document.getElementById('mPay').classList.remove('on')}
+ if(lb.classList.contains('on')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const L=visList();lbIdx=(lbIdx+(e.key==='ArrowRight'?1:-1)+L.length)%L.length;openLb(L[lbIdx].n)}});
+
+// pagamento simulado
+function qrSvg(seed){let s=seed%2147483647||7,r='';const N=25;for(let y=0;y<N;y++)for(let x=0;x<N;x++){s=s*16807%2147483647;const f=(x<7&&y<7)||(x>17&&y<7)||(x<7&&y>17);const on=f?((x%6===0||y%6===0||x===24||y===24)||(x>1&&x<5&&y>1&&y<5)||(x>19&&x<23&&y>1&&y<5)||(x>1&&x<5&&y>19&&y<23)):s%3===0;if(on)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return `<svg viewBox="-2 -2 29 29" aria-label="QR Code de demonstração"><g fill="#2a2022">${r}</g></svg>`}
+function openPay(){const e=curEv,items=st.cart.map(photo),tot=items.length*e.preco;
+ document.getElementById('payBox').innerHTML=`<button class="x" type="button" data-close aria-label="Fechar">×</button><h2>Pagamento</h2><p class="note">${esc(e.nome)} · entrega no WhatsApp ${esc(st.guest.wa)}</p>
+ <ul class="items">${items.map(p=>`<li><img src="${U(p.id,160)}" alt=""><span>Foto ${String(p.n).padStart(2,'0')} · ${esc(p.a)}</span><b>${brl(e.preco)}</b><button type="button" data-rm="${p.n}" aria-label="Remover foto ${p.n}">×</button></li>`).join('')}</ul>
+ <div class="tot"><span>Total</span><span>${brl(tot)}</span></div>
+ <div class="pay"><label><input type="radio" name="pm" value="pix" checked> Pix</label><label><input type="radio" name="pm" value="cartao"> Cartão</label></div>
+ <div id="pmBox"></div>
+ <button type="button" class="btn" id="simOk" style="width:100%;margin-top:6px">Simular pagamento aprovado</button>
+ <p class="note" style="margin-top:10px">Demonstração: nenhum valor é cobrado. No sistema real, o pagamento cai direto na conta da Miquele no gateway (Pagar.me, Asaas ou Mercado Pago).</p>`;
+ pmRender('pix');document.getElementById('mPay').classList.add('on')}
+function pmRender(m){const b=document.getElementById('pmBox');if(!b)return;
+ b.innerHTML=m==='pix'?`<div class="qr">${qrSvg(st.cart.reduce((a,n)=>a*31+n,977))}<div><b>Pix de demonstração</b><p class="note" style="margin:6px 0 0">Não pague este código. No sistema real, o QR Code vem do gateway e a aprovação aparece aqui em segundos.</p></div></div>`
+ :`<label for="cNum">Número do cartão</label><input id="cNum" placeholder="Campo desativado na demonstração" disabled><p class="note">No sistema real, os dados do cartão são digitados na tela segura do gateway, nunca neste site.</p>`}
+document.getElementById('mPay').addEventListener('change',e=>{if(e.target.name==='pm')pmRender(e.target.value)});
+document.getElementById('mPay').addEventListener('click',e=>{
+ if(e.target.id==='mPay'||e.target.closest('[data-close]')){e.currentTarget.classList.remove('on');return}
+ const rm=e.target.closest('[data-rm]');if(rm){st.cart=st.cart.filter(n=>n!==+rm.dataset.rm);save();renderEvento(curEv.slug);st.cart.length?openPay():e.currentTarget.classList.remove('on');return}
+ if(e.target.closest('#simOk'))approve()});
+function approve(){const e=curEv,items=[...st.cart],tot=items.length*e.preco;
+ st.bought=[...new Set(st.bought.concat(items))];st.cart=[];
+ st.orders.push({id:'P'+String(Date.now()).slice(-6),evento:e.nome,nome:st.guest.nome,wa:st.guest.wa,itens:items,total:tot,data:new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})});save();
+ const first=st.guest.nome.split(' ')[0];
+ document.getElementById('payBox').innerHTML=`<button class="x" type="button" data-close aria-label="Fechar">×</button><h2>Pagamento aprovado</h2><p>${items.length} ${items.length>1?'fotos':'foto'} · ${brl(tot)}</p>
+ <p class="note" style="margin-bottom:6px">Mensagem que o sistema envia para o WhatsApp ${esc(st.guest.wa)} (simulação):</p>
+ <div class="wapre">Oi, ${esc(first)}! Suas fotos de ${esc(e.nome)} chegaram 📸\nToque nas fotos abaixo para baixar em alta qualidade, sem marca d'água.\nGostou? Agende a sua festa: ${esc(location.href.split('#')[0])}#agenda\n— Miquele Felipe Fotografia</div>
+ <div class="got">${items.map(n=>{const p=photo(n);return `<a href="${U(p.id,2400)}" target="_blank" rel="noopener" title="Abrir foto ${n} sem marca d'água"><img src="${U(p.id,300)}" alt="Foto ${n}"></a>`}).join('')}</div>
+ <div class="row"><a class="btn" href="#agenda" data-close>Agendar o meu evento</a><button type="button" class="btn line" data-close>Voltar à galeria</button></div>`;
+ renderEvento(e.slug)}
+
+// painel da fotógrafa
+function renderPainel(){const box=document.getElementById('painel');
+ if(!st.painel){box.innerHTML=`<div class="gate"><h1>Área da fotógrafa</h1><p class="lead">Na demonstração, o painel abre sem senha. No sistema real, só a Miquele entra.</p><button class="btn" type="button" id="pIn">Entrar como Miquele</button></div>`;document.getElementById('pIn').onclick=()=>{st.painel=true;save();renderPainel()};return}
+ const vendas=st.orders.reduce((a,o)=>a+o.total,0),fotos=st.orders.reduce((a,o)=>a+o.itens.length,0),pend=st.agenda.filter(a=>a.status==='pre_reserva').length;
+ const base=location.href.split('#')[0];
+ box.innerHTML=`<div class="evhead"><div><h1>Painel da Miquele</h1><p class="lead" style="margin:0">Vendas, festas e pedidos de agenda deste navegador (dados da demonstração).</p></div><button type="button" class="btn line" id="pOut">Sair</button></div>
+ <div class="kpis"><div class="kpi">Vendido<b>${brl(vendas)}</b></div><div class="kpi">Fotos vendidas<b>${fotos}</b></div><div class="kpi">Pedidos<b>${st.orders.length}</b></div><div class="kpi">Pedidos de agenda<b>${pend}</b></div><div class="kpi">Comissão paga<b>R$ 0,00</b></div></div>
+ <h2>Festas</h2><div class="scroll"><table><thead><tr><th>Festa</th><th>Data</th><th>Fotos</th><th>Senha</th><th>Prazo</th><th></th></tr></thead><tbody>${events.map(e=>`<tr><td>${esc(e.nome)} · ${esc(e.sub)}</td><td>${esc(e.data)}</td><td class="n">${e.fotos.length}</td><td><code>${esc(e.senha)}</code></td><td>${e.ativo?'até '+esc(e.ate):'encerrado'}</td><td>${e.ativo?`<button type="button" class="btn mini" data-copy="${esc(e.slug)}">Copiar mensagem para a dona da festa</button>`:''}</td></tr>`).join('')}</tbody></table></div>
+ <div id="copyOut"></div>
+ <h2 style="margin-top:28px">Pedidos de agenda</h2>${st.agenda.length?`<div class="scroll"><table><thead><tr><th>Data</th><th>Cliente</th><th>Evento</th><th>Origem</th><th>Status</th><th></th></tr></thead><tbody>${st.agenda.slice().reverse().map(a=>`<tr><td>${brDate(a.data)}</td><td>${esc(a.nome)}<br><small>${esc(a.wa)}</small></td><td>${esc(a.tipo)}<br><small>${esc(a.local)}</small></td><td>${esc(a.origem)}</td><td>${a.status==='pre_reserva'?'Pré-reserva':a.status==='confirmada'?'Confirmada':'Recusada'}</td><td>${a.status==='pre_reserva'?`<button type="button" class="btn mini" data-ok="${a.id}">Confirmar</button> <button type="button" class="btn mini line" data-no="${a.id}">Recusar</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Nenhum pedido ainda. Faça um pedido de teste na página Agenda.</p>'}
+ <h2 style="margin-top:28px">Vendas</h2>${st.orders.length?`<div class="scroll"><table><thead><tr><th>Pedido</th><th>Data</th><th>Convidado</th><th>Festa</th><th>Fotos</th><th>Total</th></tr></thead><tbody>${st.orders.slice().reverse().map(o=>`<tr><td>${esc(o.id)}</td><td>${esc(o.data)}</td><td>${esc(o.nome)}<br><small>${esc(o.wa)}</small></td><td>${esc(o.evento)}</td><td class="n">${o.itens.length}</td><td class="n">${brl(o.total)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Nenhuma venda ainda. Entre na festa da Alice (senha ALICE10), escolha fotos e simule o pagamento.</p>'}
+ <h2 style="margin-top:28px">Nova festa</h2><form id="fNew" class="panel" style="max-width:560px"><label for="nNome">Nome da festa</label><input id="nNome" required placeholder="Aniversário do Davi"><label for="nSub">Idade ou subtítulo</label><input id="nSub" placeholder="3 anos"><label for="nData">Data</label><input id="nData" type="date" required><label for="nDona">Dona da festa</label><input id="nDona" placeholder="Nome da mãe"><p class="note" style="margin-top:10px">Preço por foto: ${brl(10)} · prazo: 15 dias · senha gerada automaticamente. No sistema real, aqui entra o envio das fotos.</p><button class="btn">Criar festa</button></form>
+ <p class="note" style="margin-top:18px"><button type="button" class="btn mini line" id="pReset">Zerar dados da demonstração</button></p>`;
+}
+document.getElementById('painel').addEventListener('click',async e=>{
+ if(e.target.id==='pOut'){st.painel=false;save();renderPainel();return}
+ if(e.target.id==='pReset'){for(const k of ['unlocked','guest','cart','bought','orders','agenda','events'])try{localStorage.removeItem('fc_'+k)}catch(x){};location.reload();return}
+ const ok=e.target.closest('[data-ok]'),no=e.target.closest('[data-no]');
+ if(ok||no){const a=st.agenda.find(x=>x.id===+(ok||no).dataset[ok?'ok':'no']);a.status=ok?'confirmada':'recusada';save();renderPainel();renderAgenda();return}
+ const cp=e.target.closest('[data-copy]');if(cp){const ev2=ev(cp.dataset.copy);const t=`Oi! As fotos de ${ev2.nome} já estão no ar 🎉\nLink: ${location.href.split('#')[0]}#evento-${ev2.slug}\nSenha: ${ev2.senha}\nCada foto custa ${brl(ev2.preco)} e chega no WhatsApp na hora. Fotos disponíveis até ${ev2.ate}.\nPode repassar para os convidados!`;
+  let done=false;try{await navigator.clipboard.writeText(t);done=true}catch(x){}
+  document.getElementById('copyOut').innerHTML=`<div class="panel" style="margin-top:12px"><p class="note">${done?'Mensagem copiada. É só colar no WhatsApp da dona da festa:':'Copie a mensagem abaixo e envie para a dona da festa:'}</p><textarea readonly rows="6">${esc(t)}</textarea></div>`}});
+document.getElementById('painel').addEventListener('submit',e=>{if(e.target.id!=='fNew')return;e.preventDefault();
+ const nome=nNome.value.trim(),d=nData.value,slug=nome.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)+'-'+String(Date.now()).slice(-4);
+ const dt=new Date(d+'T12:00'),ate=new Date(dt.getTime()+17*864e5);
+ const ne={slug,nome,sub:nSub.value.trim()||'festa',data:brDate(d),ate:ate.toLocaleDateString('pt-BR'),senha:nome.split(' ').pop().toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'').slice(0,6)+String(Math.floor(10+Math.random()*89)),preco:10,capa:'photo-1780586383023-102780a48b32',dona:nDona.value.trim(),fotos:[],ativo:true,vazio:true};
+ const saved=store.get('events',[]);saved.push(ne);store.set('events',saved);events=baseEvents.concat(saved);renderEvents();renderPainel()});
+
+// rotas
+function route(){const h=(location.hash||'#inicio').slice(1);let v=h,slug=null;
+ if(h.startsWith('evento-')){v='evento';slug=h.slice(7)}
+ if(!document.querySelector(`[data-v="${v}"]`))v='inicio';
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.dataset.v===v));document.body.classList.toggle('ev-on',v==='evento');
+ document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(v==='evento'?'eventos':v)));
+ document.querySelectorAll('nav a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
+ document.getElementById('mLb').classList.remove('on');document.getElementById('mPay').classList.remove('on');
+ if(v==='evento'){album='Todas';renderEvento(slug)}
+ if(v==='agenda')renderAgenda();
+ if(v==='painel')renderPainel();
+ window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
