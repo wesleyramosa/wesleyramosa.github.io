@@ -13,166 +13,85 @@
 <meta property="og:image" content="https://wesleyramosa.github.io/permius-clin/img/compartilhar.jpg">
 <link rel="icon" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalClinic","name":"Permius Clin","telephone":"+55 82 99602-7096","address":{"@type":"PostalAddress","streetAddress":"Loteamento Comendador Antônio Coutinho (Buriti), Quadra 9, nº 19","addressLocality":"São Miguel dos Campos","addressRegion":"AL","postalCode":"57240-000","addressCountry":"BR"},"geo":{"@type":"GeoCoordinates","latitude":-9.8080405,"longitude":-36.115245},"openingHours":["Mo-Fr 08:00-12:00","Mo-Fr 14:00-18:00","Sa 08:00-12:00"],"sameAs":["https://www.instagram.com/permiusclin/"]}</script>
 <style>
-:root{--ameixa:#4f2a55;--parede:#63207a;--noite:#2c1433;--lilas:#f4edf9;--lilas2:#e2d1ee;--agua:#0b7079;--ouro:#e5b54f;--tinta:#33213a;--suave:#67566e}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;font:400 1.125rem/1.6 Mulish,system-ui,sans-serif;color:var(--tinta);background:#fff}
-h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.08;margin:0;color:var(--ameixa);text-wrap:balance;letter-spacing:-.015em}
-h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:600}
-h3{font-size:1.45rem;font-weight:600}
-p{margin:0}
-a{color:inherit}
-img{display:block;max-width:100%}
-.w{width:min(1180px,100% - 2.5rem);margin-inline:auto}
-:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:54px;padding:.7rem 1.6rem;border-radius:99px;font-weight:700;text-decoration:none;background:var(--ouro);color:var(--noite);transition:background .2s}
-.btn:hover{background:#f2c869}
-.btn.roxo{background:var(--parede);color:#fff}
-.btn.roxo:hover{background:var(--ameixa)}
-.btn.claro{background:var(--lilas);color:var(--ameixa)}
-.btn.linha{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}
-.btn.linha:hover{background:#ffffff1f}
-.btn svg{width:22px;height:22px;fill:currentColor;flex:none}
-header{position:sticky;top:0;z-index:20;background:var(--ameixa);color:#fff}
-header .w{display:flex;align-items:center;gap:1.8rem;min-height:78px}
-header img{width:96px;height:auto}
-header nav{display:flex;gap:1.6rem;margin-left:auto;font-size:1.02rem}
-header nav a{text-decoration:none;padding:.6rem 0}
-header nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--ouro)}
-header .btn{min-height:46px;padding:.4rem 1.2rem;font-size:1rem}
-.hero{background:var(--ameixa);color:#fff;position:relative;overflow:hidden}
-.hero .w{display:grid;grid-template-columns:1fr 1fr;min-height:640px;align-items:center}
-.hero .t{padding:4rem 2.5rem 8rem 0;position:relative;z-index:2}
-.hero h1{color:#fff;font-size:clamp(2.7rem,5.6vw,4.7rem);font-weight:600}
-.hero h1 em{font-style:normal;color:var(--ouro)}
-.hero .t p{font-size:1.25rem;max-width:30em;margin:1.4rem 0 2rem;color:#f0e4f5}
-.acoes{display:flex;flex-wrap:wrap;gap:.8rem}
-.nota{display:inline-block;margin-top:1.6rem;font-size:1.02rem;text-underline-offset:5px}
-.nota b{color:var(--ouro)}
-.hero .foto{position:absolute;inset:0 0 0 50%;clip-path:url(#onda)}
-.hero .foto img{width:100%;height:100%;object-fit:cover}
-.onda{display:block;width:100%;height:clamp(60px,9vw,130px)}
-.hero>.onda{position:absolute;bottom:-1px;left:0;z-index:1}
-section{padding:clamp(3.5rem,7vw,6.5rem) 0}
-.cab{max-width:700px;margin-bottom:2.6rem}
-.cab p{margin-top:1rem;color:var(--suave);font-size:1.2rem}
-.sint{padding-top:2.5rem}
-.chips{display:flex;flex-wrap:wrap;gap:.7rem}
-.chips button{font:600 1.08rem Mulish,sans-serif;min-height:52px;padding:.6rem 1.3rem;border-radius:99px;border:2px solid var(--lilas2);background:#fff;color:var(--ameixa);cursor:pointer}
-.chips button:hover{border-color:var(--parede)}
-.chips button[aria-pressed=true]{background:var(--parede);border-color:var(--parede);color:#fff}
-.resp{margin-top:1.4rem;background:var(--lilas);border-radius:26px;padding:1.8rem 2rem;display:flex;gap:2rem;align-items:center;justify-content:space-between}
-.resp h3{margin-bottom:.4rem}
-.resp .btn{flex:none}
-.serv{background:var(--lilas)}
-.dest{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-.dest a{background:var(--noite);position:relative;min-height:460px;border-radius:30px;overflow:hidden;text-decoration:none;color:#fff;display:flex;align-items:flex-end}
-.dest img{position:absolute;inset:0 0 auto;width:100%;height:76%;object-fit:cover;object-position:50% 15%;transition:transform .6s}
-.dest a:hover img{transform:scale(1.04)}
-.dest a::after{content:"";position:absolute;inset:46% 0 0;background:linear-gradient(transparent,var(--noite) 60%)}
-.dest div{position:relative;z-index:1;padding:1.6rem}
-.dest h3{color:#fff;font-size:1.8rem;margin-bottom:.4rem}
-.lista{display:grid;grid-template-columns:1fr 1fr;column-gap:3.5rem;margin-top:2.6rem}
-.lista a{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;align-items:center;padding:1.4rem 0;border-top:2px solid var(--lilas2);text-decoration:none}
-.lista a p{color:var(--suave);grid-column:1}
-.lista a span{grid-column:2;grid-row:1/3;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--parede);display:grid;place-items:center;font-weight:700;transition:.2s}
-.lista a:hover span{background:var(--parede);color:#fff}
-.agua{background:var(--agua);color:#fff;padding-top:3rem;padding-bottom:5rem}
-.agua .w,.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
-.agua h2{color:#fff}
-.agua p{margin:1.2rem 0 2rem;font-size:1.2rem}
-.agua img{border-radius:34px;width:100%;height:500px;object-fit:cover}
-.passos{list-style:none;margin:2rem 0 0;padding:0;counter-reset:p}
-.passos li{counter-increment:p;position:relative;padding:0 0 1.8rem 4.4rem}
-.passos li::before{content:counter(p);position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;background:var(--lilas);color:var(--parede);display:grid;place-items:center;font:700 1.35rem Gabarito,sans-serif}
-.passos p{color:var(--suave);margin-top:.3rem}
-.duo img.g{border-radius:34px;width:100%;height:600px;object-fit:cover}
-.voz{background:var(--lilas);text-align:center}
-.voz blockquote{margin:0 auto;font:600 clamp(2rem,5vw,3.5rem)/1.12 Gabarito,sans-serif;color:var(--ameixa);max-width:17em}
-.voz p{margin:1.2rem 0 2rem;color:var(--suave)}
-.estrelas{color:#a8741a;font-size:1.7rem;letter-spacing:.15em}
-.onde .duo{align-items:stretch}
-.onde iframe{width:100%;height:100%;min-height:420px;border:0;border-radius:34px;background:var(--lilas)}
-dl{margin:1.8rem 0}
-dt{font-weight:700;color:var(--ameixa);margin-top:1.2rem}
-dd{margin:0}
-.fach img{width:100%;height:clamp(240px,42vw,520px);object-fit:cover;object-position:50% 40%}
-footer{background:var(--noite);color:#e9dcee;padding:3rem 0 6rem}
-footer .w{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:space-between}
-footer img{width:130px;height:auto}
-.zap{display:none}
-@media(max-width:860px){
-header nav{display:none}
-header .btn{display:none}
-.hero .w{grid-template-columns:1fr;min-height:0}
-.hero .t{padding:2.6rem 0 2rem}
-.hero .foto{position:relative;inset:auto;clip-path:none;height:210px}
-.hero>.onda{display:none}
-.dest,.lista,.agua .w,.duo{grid-template-columns:minmax(0,1fr)}
-.dest a{min-height:440px}
-.resp{flex-direction:column;align-items:flex-start;padding:1.5rem}
-.agua img,.duo img.g{height:380px}
-.hero .acoes .btn{width:100%}
-.hero .acoes .btn:not(.linha){display:none}
-.zap{display:flex;position:fixed;z-index:30;left:1rem;right:1rem;bottom:1rem;box-shadow:0 8px 28px #2c143366}
-}
+:root{--r:#4f2a55;--r2:#63207a;--n:#2c1433;--o:#e5b54f;--c:#f6f2f9;--t:#423848}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;font:400 1.0625rem/1.6 Poppins,system-ui,sans-serif;color:var(--t);background:#fff}
+h1,h2,h3{margin:0;color:var(--r);line-height:1.15;font-weight:700;text-wrap:balance}p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.w{width:min(1150px,100% - 2.5rem);margin-inline:auto}
+:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.5rem 1.6rem;border-radius:99px;background:var(--o);color:var(--n);font-weight:600;transition:background .2s}
+.btn:hover{background:#f3cb72}.btn.g{min-height:60px;padding:.6rem 2.1rem;font-size:1.12rem}.btn.roxo{background:var(--r);color:#fff}.btn.roxo:hover{background:var(--r2)}
+header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 2px 14px #2c143318}
+header .w{display:flex;align-items:center;min-height:84px;gap:1.6rem}header .logo img{width:104px;height:auto}
+nav{display:flex;align-items:center;gap:1.7rem;margin-left:auto;color:var(--r)}nav>a,.dd>a{padding:.6rem 0;font-weight:500}nav>a:not(.btn):hover,.dd>a:hover{color:#95680f}
+.dd{position:relative}.dd>a::after{content:"";display:inline-block;border:5px solid transparent;border-top-color:currentColor;margin-left:.5rem;transform:translateY(3px)}
+.sub{position:absolute;top:100%;left:-1rem;width:275px;background:#fff;border-radius:0 0 18px 18px;box-shadow:0 14px 34px #2c143330;padding:.6rem 0;visibility:hidden;opacity:0;transition:.2s}.dd:hover .sub,.dd:focus-within .sub{visibility:visible;opacity:1}.sub a{display:block;padding:.45rem 1.2rem}.sub a:hover{background:var(--c)}
+.mb{display:none}
+.hero{position:relative;height:min(660px,calc(100vh - 84px));min-height:500px;background:var(--n);overflow:hidden;color:#fff}
+.sl{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}.sl.on{opacity:1;visibility:visible}
+.sl>img{width:100%;height:100%;object-fit:cover}.sl::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#4f2a55 33%,#4f2a55e0 50%,#4f2a5500 72%)}
+@media(min-width:901px){.sl>img{width:68%;margin-left:32%}.hero{background:var(--r)}}
+.sl .w{position:absolute;inset:0;z-index:1;display:flex;align-items:center}.tx{max-width:540px}.tx h1,.tx h2{color:#fff;font-size:clamp(2.2rem,4.6vw,3.5rem)}.tx p{margin:1.3rem 0 2rem;font-size:1.2rem}
+.seta{position:absolute;z-index:2;top:50%;width:48px;height:48px;margin-top:-24px;border:0;border-radius:50%;background:#ffffff26;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}.seta:hover{background:#ffffff4d}.ant{left:14px}.pro{right:14px}
+.pts{position:absolute;z-index:2;bottom:14px;left:0;right:0;display:flex;justify-content:center}.pts button{width:34px;height:34px;border:0;background:none;cursor:pointer;display:grid;place-items:center}.pts button::before{content:"";width:12px;height:12px;border-radius:50%;background:#ffffff80}.pts button[aria-current=true]::before{background:var(--o)}
+section{padding:clamp(3.5rem,6vw,5.6rem) 0;position:relative;overflow:hidden}section>.w{position:relative}.cinza{background:var(--c)}
+.marca{position:absolute;right:4%;top:-40px;height:120%;fill:none;stroke:#e9deef;stroke-width:17;stroke-linecap:round}
+.tit{margin-bottom:3rem;max-width:860px}.tit span,.k{display:block;letter-spacing:.2em;text-transform:uppercase;font-size:1rem;font-weight:400;color:var(--r)}.tit h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-top:.2rem}.tit p{margin-top:1rem}.tit i{display:block;width:100px;height:9px;border:solid var(--o);border-width:3px 0;margin-top:1.6rem}.tit.ce{text-align:center;margin-inline:auto}.tit.ce i{margin-inline:auto}
+.gr{display:grid;gap:1.2rem}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border-radius:22px;padding:2rem;box-shadow:0 4px 18px #2c143326;display:flex;flex-direction:column;align-items:flex-start}.card h3{font-size:1.28rem;margin-bottom:.8rem}.card .btn{margin-top:auto}.card .btn:not(:first-child){translate:0 0}.card p{margin-bottom:1.5rem}
+.ic{width:52px;height:52px;fill:none;stroke:var(--r2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1.1rem;flex:none}.k{font-size:.9rem;margin-bottom:.6rem}
+.esc{background:var(--r);color:#fff}.esc h3,.esc .k{color:#fff}.esc .ic{stroke:var(--o)}
+.mini{padding:1.6rem}.mini .ic{width:34px;height:34px;stroke:#a8741a;stroke-width:2;margin-bottom:.8rem}.mini p{margin:0}
+.foto{padding:1.1rem}.foto img{width:100%;height:220px;object-fit:cover;border-radius:18px;margin-bottom:1.1rem}.borda{box-shadow:none;border:1px solid #ddd0e4}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:3.2rem;align-items:center}.duo .im{border-radius:22px;width:100%;height:520px;object-fit:cover}.duo .tit{margin-bottom:1.6rem}.duo p+p{margin-top:1rem}.duo .btn{margin-top:1.8rem}
+.ck{list-style:none;padding:0;margin:1.4rem 0 0}.ck li{padding:.3rem 0 .3rem 2rem;position:relative}.ck li::before{content:"✓";position:absolute;left:0;top:.5rem;width:22px;height:22px;border-radius:50%;background:var(--o);color:var(--n);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.duv{background:linear-gradient(#4f2a55e6,#4f2a55e6),var(--bg) center 40%/cover;color:#fff;padding:3.6rem 0}.duv .w{display:flex;align-items:center;justify-content:space-between;gap:2rem}.duv h2{color:#fff;font-size:clamp(2.2rem,4vw,3rem)}.duv p{font-size:1.25rem;text-align:center;max-width:17em}
+.dep{display:grid;grid-template-columns:300px 1fr;gap:2.5rem;align-items:center;max-width:900px;margin-inline:auto}.dep>div:first-child{text-align:center}.dep b{display:block;font-size:3.2rem;line-height:1;color:var(--r)}.es{color:#b98018;font-size:1.7rem;letter-spacing:.1em}blockquote{margin:0;background:var(--c);border-radius:22px;padding:2.2rem;font-size:1.35rem;color:var(--r);font-weight:600}blockquote footer{all:unset;display:block;font-size:1rem;font-weight:400;margin-top:.8rem}
+details{background:#fff;border-radius:18px;margin-bottom:.8rem;box-shadow:0 2px 10px #2c14331a}summary{cursor:pointer;padding:1.1rem 1.5rem;font-weight:600;color:var(--r);list-style:none;display:flex;justify-content:space-between;gap:1rem}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:1.5rem;line-height:1}details[open] summary::after{content:"–"}details p{padding:0 1.5rem 1.3rem}.faq{max-width:860px;margin-inline:auto}
+.onde iframe{width:100%;height:430px;border:0;border-radius:22px;background:var(--c)}dl{margin:0}dt{font-weight:600;color:var(--r);margin-top:1rem}dd{margin:0}dd a{text-decoration:underline}.acoes{display:flex;gap:.8rem;flex-wrap:wrap}
+.pe{background:var(--n);color:#eadff0;padding:3.6rem 0}.pe .w{display:grid;grid-template-columns:1fr .8fr 1.7fr 1.3fr;gap:2.4rem}.pe h2{color:#fff;font-size:1.2rem;margin-bottom:.8rem}.pe a{display:block;padding:.22rem 0}.pe a:hover{color:var(--o)}.pe .lg{width:150px;height:auto;margin-bottom:1rem}.pe .du{columns:2;column-gap:1.4rem}.pe .du a{break-inside:avoid}.fim{padding:1rem;text-align:center;font-size:.95rem}
+.zap{position:fixed;right:20px;bottom:20px;z-index:40;width:64px;height:64px;border-radius:50%;background:#1da851;color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px #0004}.zap svg{width:36px;height:36px;fill:currentColor}
+@media(max-width:1000px){.g4{grid-template-columns:1fr 1fr}.pe .w{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.mb{display:block;margin-left:auto;width:50px;height:50px;border:0;background:none;color:var(--r);font-size:1.9rem;cursor:pointer}nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.25rem 1.5rem;box-shadow:0 14px 24px #2c143322}nav.ab{display:flex}nav>a:not(.btn),.dd>a{display:block;padding:.75rem 0;border-bottom:1px solid #eee3f3}.sub,.dd>a::after{display:none}nav .btn{margin-top:1rem}
+.g3,.duo,.dep{grid-template-columns:minmax(0,1fr)}.duo{gap:2rem}.duo .im{height:340px}.duv .w{flex-direction:column;text-align:center;gap:1.2rem}.hero{height:600px}.sl::after{background:linear-gradient(0deg,#2c1433f7 30%,#4f2a55a6 75%,#4f2a5566)}.sl .w{align-items:flex-end;padding-bottom:4.2rem}.seta{display:none}.tx p{font-size:1.08rem;margin:1rem 0 1.5rem}}
+@media(max-width:600px){.g4,.pe .w{grid-template-columns:minmax(0,1fr)}.foto img{height:250px}.btn.g{width:100%;padding-inline:1rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="onda" clipPathUnits="objectBoundingBox"><path d="M.2 0C.02 .16 .3 .3 .17 .5C.07 .66 .0 .74 .1 1L1 1L1 0Z"/></clipPath><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.800-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.200-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.3.300-1 .9-1 2.300s1 2.700 1.100 2.900c.2.200 2 3.100 4.900 4.300 1.800.8 2.500.8 3.400.7.500-.1 1.600-.7 1.900-1.300.2-.6.200-1.200.1-1.300l-.6-.4Z"/></symbol></defs></svg>
-<header><div class="w"><a href="#topo"><img src="img/logo.webp" alt="Permius Clin" width="420" height="285"></a><nav aria-label="Principal"><a href="#servicos">Serviços</a><a href="#hidroterapia">Hidroterapia</a><a href="#consulta">Primeira consulta</a><a href="#onde">Onde fica</a></nav><a class="btn" data-zap="Olá! Vim pelo site e gostaria de agendar uma avaliação.">Agendar</a></div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.800-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.200-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.3.300-1 .9-1 2.300s1 2.700 1.100 2.900c.2.200 2 3.100 4.900 4.300 1.800.8 2.500.8 3.400.7.500-.1 1.600-.7 1.900-1.300.2-.6.200-1.200.1-1.300l-.6-.4Z"/></symbol></defs></svg>
+<header><div class="w"><a class="logo" href="#topo"><img src="img/logo-roxo.webp" alt="Permius Clin" width="420" height="285"></a><button class="mb" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button><nav aria-label="Principal"><a href="#topo">Início</a><a href="#sobre">Quem somos</a><div class="dd"><a href="#especialidades">Serviços</a><div class="sub"><a href="#especialidades">Fisioterapia</a><a href="#especialidades">Pilates</a><a href="#especialidades">Hidropilates e hidroterapia</a><a href="#especialidades">Odontologia</a><a href="#cuidados">Osteopatia</a><a href="#cuidados">Fisioterapia respiratória</a><a href="#cuidados">Laserterapia</a><a href="#cuidados">Enfermagem</a><a href="#cuidados">Psicologia</a><a href="#cuidados">Estética</a></div></div><a href="#hidroterapia">Hidroterapia</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a><a class="btn " data-zap="Olá! Vim pelo site e gostaria de agendar uma avaliação.">Agende conosco</a></nav></div></header>
 <main id="topo">
-<div class="hero"><div class="foto"><img src="img/piscina.webp" alt="Piscina de hidroterapia da Permius Clin, com parede roxa e deck de madeira" fetchpriority="high"></div><div class="w"><div class="t"><h1>Seu corpo merece <em>atenção.</em></h1><p>Fisioterapia, Pilates, hidroterapia e mais sete cuidados, com acolhimento de verdade, em São Miguel dos Campos.</p><div class="acoes"><a class="btn" data-zap="Olá! Vim pelo site e gostaria de agendar uma avaliação."><svg><use href="#wa"/></svg>Agendar avaliação</a><a class="btn linha" href="#servicos">Ver serviços</a></div><a class="nota" href="https://www.google.com/maps/search/?api=1&amp;query=Permius+Clin+S%C3%A3o+Miguel+dos+Campos" target="_blank" rel="noopener"><b>★ 5,0</b> em 22 avaliações no Google</a></div></div><svg class="onda" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 92C210 150 330 20 590 46S980 140 1440 60V130H0Z"/></svg></div>
-
-<section class="sint"><div class="w"><div class="cab"><h2>O que está incomodando você?</h2><p>Escolha uma opção e veja por onde o cuidado pode começar. A indicação final vem da avaliação.</p></div><div class="chips" id="chips"></div><div class="resp" aria-live="polite"><div><h3 id="rt"></h3><p id="rp"></p></div><a class="btn roxo" id="rz"><svg><use href="#wa"/></svg>Conversar sobre isso</a></div></div></section>
-
-<section class="serv" id="servicos"><div class="w"><div class="cab"><h2>Dez cuidados, uma só clínica</h2><p>Toque em um serviço para falar com a equipe pelo WhatsApp.</p></div>
-<div class="dest">
-<a data-s="fisioterapia"><img src="img/fisio.webp" alt="Paciente faz exercício sobre a bola com acompanhamento" loading="lazy"><div><h3>Fisioterapia</h3><p>Para aliviar a dor, recuperar movimentos e voltar à rotina com segurança.</p></div></a>
-<a data-s="Pilates"><img src="img/pilates-senhora.webp" alt="Aluna faz Pilates no cadillac" loading="lazy"><div><h3>Pilates</h3><p>Força, equilíbrio e postura, no seu ritmo e em qualquer idade.</p></div></a>
-<a data-s="hidropilates e hidroterapia"><img src="img/hidro.webp" alt="Atendimento de hidroterapia na piscina" loading="lazy"><div><h3>Hidropilates e hidroterapia</h3><p>Exercícios na água, com menos peso sobre as articulações.</p></div></a>
-</div><div class="lista">
-<a data-s="osteopatia"><h3>Osteopatia</h3><p>Técnicas manuais para tensões e limitações de movimento.</p><span aria-hidden="true">→</span></a>
-<a data-s="fisioterapia respiratória"><h3>Fisioterapia respiratória</h3><p>Exercícios para respirar melhor e ganhar resistência.</p><span aria-hidden="true">→</span></a>
-<a data-s="odontologia"><h3>Odontologia</h3><p>Cuidado com a saúde da boca e do sorriso.</p><span aria-hidden="true">→</span></a>
-<a data-s="laserterapia"><h3>Laserterapia</h3><p>Laser como recurso de apoio ao tratamento.</p><span aria-hidden="true">→</span></a>
-<a data-s="enfermagem"><h3>Enfermagem</h3><p>Atendimento de enfermagem com atenção e técnica.</p><span aria-hidden="true">→</span></a>
-<a data-s="psicologia"><h3>Psicologia</h3><p>Escuta e acompanhamento para jovens e adultos.</p><span aria-hidden="true">→</span></a>
-<a data-s="estética"><h3>Estética</h3><p>Cuidados para a pele e o corpo, com orientação.</p><span aria-hidden="true">→</span></a>
-</div></div></section>
-
-<svg class="onda" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true" style="background:var(--lilas);margin-bottom:-1px"><path fill="#0b7079" d="M0 92C210 150 330 20 590 46S980 140 1440 60V130H0Z"/></svg>
-<section class="agua" id="hidroterapia"><div class="w"><div><h2>Você não precisa saber nadar</h2><p>Na hidroterapia, seus pés ficam no chão e um profissional acompanha cada movimento. A água sustenta parte do peso do corpo, e os exercícios ficam mais leves para quem sente dor.</p><a class="btn" data-zap="Olá! Vim pelo site e quero saber mais sobre a hidroterapia."><svg><use href="#wa"/></svg>Perguntar sobre hidroterapia</a></div><img src="img/hidro-dia.webp" alt="Profissional acompanha paciente dentro da piscina" loading="lazy"></div></section>
-
-<section id="consulta"><div class="w duo"><div><h2>Como é a primeira consulta</h2><ol class="passos"><li><h3>A gente conversa</h3><p>Você conta sobre a sua dor, a sua rotina e o que quer voltar a fazer.</p></li><li><h3>Observamos como você se move</h3><p>A avaliação olha o corpo todo, além do exame.</p></li><li><h3>Montamos o seu plano</h3><p>Um plano individual, com acompanhamento de perto.</p></li></ol><a class="btn roxo" data-zap="Olá! Vim pelo site e gostaria de marcar minha primeira consulta."><svg><use href="#wa"/></svg>Marcar primeira consulta</a></div><img class="g" src="img/pilates-guiado.webp" alt="Profissional orienta a postura de um paciente durante o exercício" loading="lazy"></div></section>
-
-<section class="voz"><div class="w"><div class="estrelas" role="img" aria-label="Nota 5 de 5">★★★★★</div><blockquote>“Ambiente e profissionais maravilhosos!”</blockquote><p>Miryan Belo, avaliação no Google</p><a class="btn roxo" href="https://www.google.com/maps/search/?api=1&amp;query=Permius+Clin+S%C3%A3o+Miguel+dos+Campos" target="_blank" rel="noopener">Ler as avaliações no Google</a></div></section>
-
-<section class="onde" id="onde"><div class="w duo"><div><h2>Onde fica a Permius</h2><dl><dt>Endereço</dt><dd>Buriti, Quadra 9, nº 19<br>Loteamento Comendador Antônio Coutinho<br>São Miguel dos Campos - AL, 57240-000</dd><dt>Horário</dt><dd>Segunda a sexta: 8h às 12h e 14h às 18h<br>Sábado: 8h às 12h</dd><dt>Telefone e WhatsApp</dt><dd><a href="tel:+5582996027096">(82) 99602-7096</a></dd></dl><div class="acoes"><a class="btn roxo" href="https://www.google.com/maps/dir/?api=1&amp;destination=-9.8080405,-36.115245" target="_blank" rel="noopener">Traçar rota</a><a class="btn claro" data-zap="Olá! Vim pelo site e gostaria de mais informações."><svg><use href="#wa"/></svg>Chamar no WhatsApp</a></div></div><iframe title="Mapa da Permius Clin" src="https://www.google.com/maps?q=-9.8080405,-36.115245&amp;z=16&amp;hl=pt-BR&amp;output=embed" loading="lazy"></iframe></div></section>
-<div class="fach"><img src="img/fachada.webp" alt="Fachada roxa da Permius Clin" loading="lazy"></div>
+<div class="hero" role="region" aria-label="Destaques"><div class="sl on" aria-hidden="false"><img src="img/pilates-bola.webp" alt="" style="object-position:70% 40%"><div class="w"><div class="tx"><h1>Seu corpo merece atenção</h1><p>Fisioterapia e Pilates com acolhimento de verdade, em São Miguel dos Campos. Cada plano é feito para a sua dor e a sua rotina.</p><a class="btn g" data-zap="Olá! Vim pelo site e gostaria de agendar uma avaliação.">Quero agendar minha avaliação</a></div></div></div><div class="sl" aria-hidden="true"><img src="img/piscina.webp" alt="" style="object-position:50% 60%" loading=lazy><div class="w"><div class="tx"><h2>Hidroterapia: você não precisa saber nadar</h2><p>Seus pés ficam no chão, a água sustenta parte do peso e um profissional acompanha cada movimento.</p><a class="btn g" data-zap="Olá! Vim pelo site e quero saber mais sobre a hidroterapia.">Quero conhecer a hidroterapia</a></div></div></div><div class="sl" aria-hidden="true"><img src="img/fachada.webp" alt="" style="object-position:50% 35%" loading=lazy><div class="w"><div class="tx"><h2>Dez cuidados em uma só clínica</h2><p>Da fisioterapia à odontologia, da psicologia à estética: a policlínica que cuida de você por inteiro.</p><a class="btn g" data-zap="Olá! Vim pelo site e gostaria de conhecer os serviços da clínica.">Quero falar com a equipe</a></div></div></div><button class="seta ant" type="button" aria-label="Destaque anterior">‹</button><button class="seta pro" type="button" aria-label="Próximo destaque">›</button><div class="pts"></div></div>
+<section class="cinza" id="atendimento"><svg class="marca" viewBox="160 270 400 530" aria-hidden="true"><path d="M365 385C360 290 520 240 538 390C535 480 440 520 383 615V490M378 470C350 370 190 390 182 530C190 680 340 650 372 780"/></svg><div class="w"><div class="tit "><span>O que oferecemos</span><h2>Nosso atendimento</h2><i></i></div><div class="gr g3"><article class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M8 10h8M8 14h8M8 18h4"/></svg><span class="k">Avaliação inicial</span><h3>O primeiro passo é ouvir você</h3><p>Conversamos sobre a sua dor, o seu histórico e a sua rotina. Depois observamos como o corpo se move, além do exame, para entender de onde vem o incômodo.</p></article><article class="card esc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4.500" r="2"/><path d="M5 10l5-2 4 3 4-1M11 9l-1 6 4 2v5M10 15l-4 5"/></svg><span class="k">Plano individual</span><h3>Um cuidado feito para o seu caso</h3><p>Com base na avaliação, montamos um plano individual e combinamos com você os próximos passos. Fisioterapia, Pilates ou hidroterapia entram conforme a sua necessidade.</p></article><article class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="k">Acompanhamento</span><h3>De perto, em cada etapa</h3><p>A equipe acompanha a sua evolução e ajusta o cuidado no caminho, para você voltar às suas atividades com mais segurança.</p></article></div></div></section>
+<section id="sobre"><div class="w"><div class="duo" style="margin-bottom:3rem"><img class="im" src="img/pilates-guiado.webp" alt="Profissional orienta a postura de um paciente durante o exercício" loading="lazy"><div><div class="tit "><span>Confie na Permius</span><h2>Uma policlínica que olha além do exame</h2><i></i></div><p>A Permius Clin fica no Buriti, em São Miguel dos Campos, e reúne fisioterapia, Pilates, hidroterapia e outros cuidados de saúde no mesmo endereço.</p><p>Aqui, cada tratamento começa por uma conversa. Queremos entender o que a dor impede você de fazer e, a partir disso, montar um plano individual, com acolhimento e acompanhamento de perto.</p><a class="btn " data-zap="Olá! Vim pelo site e gostaria de agendar uma avaliação.">Agende sua avaliação</a></div></div><div class="gr g4"><article class="card mini"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-5"/><circle cx="12" cy="12" r="9"/></svg><h3>Avaliação detalhada</h3><p>Olhamos o corpo todo e a sua história antes de indicar um cuidado.</p></article><article class="card mini"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-5"/><circle cx="12" cy="12" r="9"/></svg><h3>Plano individual</h3><p>Cada pessoa tem um ponto de partida. O plano respeita o seu.</p></article><article class="card mini"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-5"/><circle cx="12" cy="12" r="9"/></svg><h3>Estrutura própria</h3><p>Studio de Pilates com aparelhos e piscina para atendimento na água.</p></article><article class="card mini"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-5"/><circle cx="12" cy="12" r="9"/></svg><h3>Tudo no mesmo lugar</h3><p>Dez serviços de saúde e bem-estar em um só endereço.</p></article></div></div></section>
+<section class="duv" style="--bg:url(img/hidro-dia.webp)"><div class="w"><h2>Dúvidas?</h2><p>Fale com a nossa equipe e marque a sua avaliação</p><a class="btn " data-zap="Olá! Vim pelo site e tenho uma dúvida.">Falar com a equipe</a></div></section>
+<section class="cinza" id="especialidades"><div class="w"><div class="tit "><span>Especialidades</span><h2>Cuidado para dor, movimento e saúde</h2><p>Atendimento para quem sente dor, quer recuperar a força ou precisa voltar a se mover com confiança.</p><i></i></div><div class="gr g4"><article class="card foto"><img src="img/fisio.webp" alt="Atendimento de fisioterapia na Permius Clin" loading="lazy" style="object-position:50% 60%"><h3>Fisioterapia</h3><p>Para aliviar a dor, recuperar movimentos e voltar à rotina com segurança.</p><a class="btn roxo" data-zap="Olá! Vim pelo site e quero saber mais sobre fisioterapia.">Saiba mais</a></article><article class="card foto"><img src="img/pilates-senhora.webp" alt="Atendimento de pilates na Permius Clin" loading="lazy" style="object-position:50% 25%"><h3>Pilates</h3><p>Força, equilíbrio e postura, no seu ritmo e em qualquer idade.</p><a class="btn roxo" data-zap="Olá! Vim pelo site e quero saber mais sobre Pilates.">Saiba mais</a></article><article class="card foto"><img src="img/hidro.webp" alt="Atendimento de hidropilates e hidroterapia na Permius Clin" loading="lazy" style="object-position:50% 40%"><h3>Hidropilates e hidroterapia</h3><p>Exercícios na água, com menos peso sobre as articulações.</p><a class="btn roxo" data-zap="Olá! Vim pelo site e quero saber mais sobre hidropilates e hidroterapia.">Saiba mais</a></article><article class="card foto"><img src="img/odontologia.webp" alt="Atendimento de odontologia na Permius Clin" loading="lazy" style="object-position:50% 60%"><h3>Odontologia</h3><p>Cuidado com a saúde da boca e do sorriso.</p><a class="btn roxo" data-zap="Olá! Vim pelo site e quero saber mais sobre odontologia.">Saiba mais</a></article></div></div></section>
+<section id="cuidados"><div class="w"><div class="tit "><span>Mais cuidados</span><h2>Para cuidar de você por inteiro</h2><i></i></div><div class="gr g3"><article class="card borda"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12V6a1.500 1.500 0 0 1 3 0v5V4a1.500 1.500 0 0 1 3 0v7V5a1.500 1.500 0 0 1 3 0v7-4a1.500 1.500 0 0 1 3 0v7a7 7 0 0 1-12 4l-4-6a1.600 1.600 0 0 1 2.500-2z"/></svg><h3>Osteopatia</h3><p>Técnicas manuais para tensões e limitações de movimento.</p><a class="btn roxo" data-zap="Olá! Vim pelo site e quero saber mais sobre osteopatia.">Saiba mais</a></article><article class="card borda"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M12 9l-3 3M12 9l3 3M9 7c-4 1-6 6-6 11 0 3 6 2 6-1zM15 7c4 1 6 6 6 11 0 3-6 2-6-1z"/></svg><h3>Fisioterapia respiratória</h3><p>Exercícios para respirar melhor e ganhar resistência no dia a dia.</p><a class="btn roxo" data-zap="Olá! Vim pelo site e quero saber mais sobre fisioterapia respiratória.">Saiba mais</a></article><article class="card borda"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l9-9M12 6l6 6M14 4l6 6M4 14v-2M8 20h2M5 17l-1-1"/></svg><h3>Laserterapia</h3><p>Laser como recurso de apoio ao tratamento, conforme a avaliação.</p><a class="btn roxo" data-zap="Olá! Vim pelo site e quero saber mais sobre laserterapia.">Saiba mais</a></article><article class="card borda"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><h3>Enfermagem</h3><p>Atendimento de enfermagem com atenção e técnica.</p><a class="btn roxo" data-zap="Olá! Vim pelo site e quero saber mais sobre enfermagem.">Saiba mais</a></article><article class="card borda"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21v-4H6a2 2 0 0 1-2-2v-2l-1.500-1L4 9a8 8 0 1 1 13 8v4"/><path d="M11 8a2 2 0 0 1 3 2c0 1.500-2 1.500-2 3"/></svg><h3>Psicologia</h3><p>Escuta e acompanhamento para jovens e adultos.</p><a class="btn roxo" data-zap="Olá! Vim pelo site e quero saber mais sobre psicologia.">Saiba mais</a></article><article class="card borda"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.500"/><path d="M12 9.500C9 6 10 3 12 3s3 3 0 6.500zM12 14.500c3 3.500 2 6.500 0 6.500s-3-3 0-6.500zM9.500 12C6 15 3 14 3 12s3-3 6.500 0zM14.500 12c3.500-3 6.500-2 6.500 0s-3 3-6.500 0z"/></svg><h3>Estética</h3><p>Cuidados para a pele e o corpo, com orientação.</p><a class="btn roxo" data-zap="Olá! Vim pelo site e quero saber mais sobre estética.">Saiba mais</a></article></div></div></section>
+<section class="cinza" id="hidroterapia"><svg class="marca" viewBox="160 270 400 530" aria-hidden="true"><path d="M365 385C360 290 520 240 538 390C535 480 440 520 383 615V490M378 470C350 370 190 390 182 530C190 680 340 650 372 780"/></svg><div class="w duo"><img class="im" src="img/hidro-dia.webp" alt="Profissional acompanha paciente dentro da piscina" loading="lazy"><div><div class="tit "><span>Mova-se com leveza</span><h2>Hidroterapia na Permius</h2><i></i></div><p>A água sustenta parte do peso do corpo. Com isso, os exercícios ficam mais leves para quem sente dor ou tem medo de cair.</p><ul class="ck"><li>Não precisa saber nadar</li><li>Profissional acompanhando cada movimento</li><li>Menos peso sobre as articulações</li><li>Exercícios adaptados ao seu ritmo</li></ul><a class="btn " data-zap="Olá! Vim pelo site e quero saber mais sobre a hidroterapia.">Conhecer a hidroterapia</a></div></div></section>
+<section id="depoimentos"><div class="w"><div class="tit ce"><span>Depoimentos</span><h2>Nota máxima no Google</h2><i></i></div><div class="dep"><div><b>5,0</b><div class="es" aria-hidden="true">★★★★★</div><p>22 avaliações no Google</p></div><div><blockquote>“Ambiente e profissionais maravilhosos!”<footer>Miryan Belo</footer></blockquote><p style="margin-top:1.2rem"><a class="btn roxo" href="https://www.google.com/maps/search/?api=1&amp;query=Permius+Clin+S%C3%A3o+Miguel+dos+Campos" target="_blank" rel="noopener">Ler as avaliações no Google</a></p></div></div></div></section>
+<section class="cinza" id="duvidas"><div class="w"><div class="tit ce"><span>Dúvidas frequentes</span><h2>Antes de você vir</h2><i></i></div><div class="faq"><details><summary>Preciso saber nadar para fazer hidroterapia?</summary><p>Não. Na hidroterapia os seus pés ficam no chão e um profissional acompanha os exercícios.</p></details><details><summary>O que acontece na primeira consulta?</summary><p>A equipe conversa sobre a sua dor e a sua rotina, observa como você se move e monta um plano individual.</p></details><details><summary>Existe idade certa para começar o Pilates?</summary><p>Não. Os exercícios são adaptados ao seu corpo e ao seu ritmo, depois da avaliação.</p></details><details><summary>A clínica atende só fisioterapia?</summary><p>Não. Além da fisioterapia, há osteopatia, Pilates, hidroterapia, odontologia, laserterapia, enfermagem, psicologia e estética.</p></details><details><summary>Como faço para agendar?</summary><p>Chame no WhatsApp (82) 99602-7096. A equipe informa os horários e os valores.</p></details></div></div></section>
+<section><div class="w duo"><div><div class="tit "><span>Agende sua avaliação</span><h2>Comece a cuidar de você hoje</h2><i></i></div><p>Conte para a equipe o que está incomodando. Pelo WhatsApp, você tira dúvidas e escolhe o melhor horário.</p><a class="btn " data-zap="Olá! Vim pelo site e gostaria de agendar uma avaliação.">Entrar em contato</a></div><img class="im" src="img/pilates-bola.webp" alt="Aluna faz exercício de Pilates com bola no cadillac" loading="lazy" style="height:380px"></div></section>
+<section class="duv" style="--bg:url(img/piscina.webp)"><div class="w"><h2>Dúvidas?</h2><p>Fale com a nossa equipe e marque a sua avaliação</p><a class="btn " data-zap="Olá! Vim pelo site e tenho uma dúvida.">Falar com a equipe</a></div></section>
+<section class="onde" id="contato"><div class="w"><div class="tit ce"><span>Conheça a clínica</span><h2>Onde estamos</h2><i></i></div><div class="duo"><iframe title="Mapa da Permius Clin" src="https://www.google.com/maps?q=-9.8080405,-36.115245&amp;z=16&amp;hl=pt-BR&amp;output=embed" loading="lazy"></iframe><div><h3 style="font-size:1.6rem">São Miguel dos Campos</h3><dl><dt>Endereço</dt><dd>Buriti, Quadra 9, nº 19<br>Loteamento Comendador Antônio Coutinho<br>São Miguel dos Campos - AL, 57240-000</dd><dt>Horário</dt><dd>Segunda a sexta: 8h às 12h e 14h às 18h<br>Sábado: 8h às 12h</dd><dt>Telefone e WhatsApp</dt><dd><a href="tel:+5582996027096">(82) 99602-7096</a></dd></dl><div class="acoes"><a class="btn roxo" href="https://www.google.com/maps/dir/?api=1&amp;destination=-9.8080405,-36.115245" target="_blank" rel="noopener">Traçar rota</a><a class="btn " data-zap="Olá! Vim pelo site e gostaria de mais informações.">Chamar no WhatsApp</a></div></div></div></div></section>
 </main>
-<footer><div class="w"><img src="img/logo.webp" alt="Permius Clin" loading="lazy" width="420" height="285"><p>Permius Clin Serviços de Saúde Ltda</p><a href="https://www.instagram.com/permiusclin/" target="_blank" rel="noopener">@permiusclin no Instagram</a></div></footer>
-<a class="btn zap" data-zap="Olá! Vim pelo site e gostaria de agendar uma avaliação."><svg><use href="#wa"/></svg>Agendar pelo WhatsApp</a>
+<footer class="pe"><div class="w"><div><img class="lg" src="img/logo.webp" alt="Permius Clin" width="420" height="285" loading="lazy"><a href="https://www.instagram.com/permiusclin/" target="_blank" rel="noopener">Instagram @permiusclin</a></div><div><h2>Navegue</h2><a href="#topo">Início</a><a href="#sobre">Quem somos</a><a href="#especialidades">Serviços</a><a href="#hidroterapia">Hidroterapia</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></div><div><h2>Serviços</h2><div class="du"><a href="#especialidades">Fisioterapia</a><a href="#especialidades">Pilates</a><a href="#especialidades">Hidropilates e hidroterapia</a><a href="#especialidades">Odontologia</a><a href="#cuidados">Osteopatia</a><a href="#cuidados">Fisioterapia respiratória</a><a href="#cuidados">Laserterapia</a><a href="#cuidados">Enfermagem</a><a href="#cuidados">Psicologia</a><a href="#cuidados">Estética</a></div></div><div><h2>Contato</h2><p>Buriti, Quadra 9, nº 19<br>São Miguel dos Campos - AL</p><a href="tel:+5582996027096">(82) 99602-7096</a><p>Seg. a sex.: 8h–12h e 14h–18h<br>Sábado: 8h–12h</p></div></div></footer>
+<p class="fim">Permius Clin Serviços de Saúde Ltda | Todos os direitos reservados</p>
+<a class="zap" data-zap="Olá! Vim pelo site e gostaria de mais informações." aria-label="Chamar no WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 <script>
-var FONE='558296027096'; // WhatsApp da clínica (mesmo número usado no link da bio)
-var $=function(i){return document.getElementById(i)};
-function liga(a,m){a.href='https://wa.me/'+FONE+'?text='+encodeURIComponent(m);a.target='_blank';a.rel='noopener'}
-document.querySelectorAll('[data-zap]').forEach(function(a){liga(a,a.dataset.zap)});
-document.querySelectorAll('[data-s]').forEach(function(a){liga(a,'Olá! Vim pelo site e quero saber mais sobre '+a.dataset.s+'.')});
-var S=[['Dor na coluna','Fisioterapia, osteopatia ou Pilates','A avaliação busca a causa da dor e mostra o que vem primeiro: aliviar, soltar ou fortalecer.'],
-['Dor no joelho ou ombro','Fisioterapia, hidroterapia ou laserterapia','Exercícios orientados para recuperar o movimento. Na água, a articulação trabalha com menos peso.'],
-['Medo de cair','Pilates ou hidroterapia','Trabalham força e equilíbrio com alguém ao seu lado em cada movimento.'],
-['Falta de fôlego','Fisioterapia respiratória','Exercícios para respirar melhor e ganhar resistência. Se a falta de ar for forte ou repentina, procure um pronto-socorro.'],
-['Ansiedade ou tristeza','Psicologia','Um espaço de escuta para jovens e adultos. Cuidar da mente também é cuidar do corpo.'],
-['Dentes e boca','Odontologia','Conte o que está sentindo e a equipe combina o melhor horário.'],
-['Pele e corpo','Estética','Fale do que gostaria de melhorar e receba orientação antes de começar.']];
-var C=$('chips');
-function mostra(i){[].forEach.call(C.children,function(b,j){b.setAttribute('aria-pressed',i===j)});var s=S[i];$('rt').textContent=s[1];$('rp').textContent=s[2];liga($('rz'),'Olá! Vim pelo site e gostaria de conversar sobre: '+s[0].toLowerCase()+'.')}
-S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=s[0];b.onclick=function(){mostra(i)};C.appendChild(b)});mostra(0);
+var FONE='558296027096'; // WhatsApp da clínica
+document.querySelectorAll('[data-zap]').forEach(function(a){a.href='https://wa.me/'+FONE+'?text='+encodeURIComponent(a.dataset.zap);a.target='_blank';a.rel='noopener'});
+var nav=document.querySelector('nav'),mb=document.querySelector('.mb');
+mb.onclick=function(){mb.setAttribute('aria-expanded',nav.classList.toggle('ab'))};
+nav.addEventListener('click',function(e){if(e.target.closest('a')){nav.classList.remove('ab');mb.setAttribute('aria-expanded',false)}});
+var sl=[].slice.call(document.querySelectorAll('.sl')),pts=document.querySelector('.pts'),n=0,tm,parado=matchMedia('(prefers-reduced-motion:reduce)').matches;
+sl.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ver destaque '+(i+1));b.onclick=function(){vai(i)};pts.appendChild(b)});
+function vai(i){n=(i+sl.length)%sl.length;sl.forEach(function(s,j){s.classList.toggle('on',j===n);s.setAttribute('aria-hidden',j!==n);pts.children[j].setAttribute('aria-current',j===n)});clearTimeout(tm);if(!parado)tm=setTimeout(function(){vai(n+1)},7000)}
+var hero=document.querySelector('.hero');hero.addEventListener('mouseenter',function(){clearTimeout(tm)});hero.addEventListener('mouseleave',function(){vai(n)});hero.addEventListener('focusin',function(){clearTimeout(tm)});
+document.querySelector('.ant').onclick=function(){vai(n-1)};document.querySelector('.pro').onclick=function(){vai(n+1)};vai(0);
 </script>
 </body>
 </html>
