@@ -893,13 +893,20 @@ function regraDaLoja(t){
   const loja=chaveDesc('',t.desc).slice(1);if(!/compra/i.test(t.tipo)||loja.length<6)return '';
   const k=Object.keys(regras()).find(k=>k.startsWith('compra')&&k.split('|')[1]===loja);return k?regras()[k]:'';
 }
-// dinheiro que só foi para o cofrinho ou voltou dele continua sendo seu
-const ehCofrinho=t=>/^dinheiro (guardado|resgatado|retirado)/i.test(t.tipo.trim());
+// cofrinho do PicPay paga o cartão de crédito: guardar = pagar o cartão (o cofrinho Dízimo vai para Dízimo); o que volta dele é ignorado
+function regraCofrinho(t){
+  const tp=t.tipo.trim();if(/^dinheiro (resgatado|retirado)/i.test(tp))return 'ignorar';
+  if(!/^dinheiro guardado/i.test(tp))return '';
+  return /dizimo/.test(semAcento(t.desc))?'pessoal|Dízimo':'pessoal|Dívidas + cartão';
+}
 function prepararImportacao(txs,nome){
+  if(!db.config.cofrinhoCartao){ // antes o cofrinho era ignorado: esquece essa regra uma única vez
+    db.config.cofrinhoCartao=true;Object.keys(regras()).forEach(k=>{if(k.startsWith('dinheiroguardado|')&&regras()[k]==='ignorar')delete regras()[k]});
+  }
   const jaImportados=new Set(db.lancs.map(l=>l.imp).filter(Boolean)),cont={};
   const linhas=txs.map(t=>{
     const base=`${t.data}${t.hora?' '+t.hora:''}|${t.valor}|${chaveDesc(t.tipo,t.desc)}`;cont[base]=(cont[base]||0)+1;
-    const id=base+'#'+cont[base],chave=chaveDesc(t.tipo,t.desc),regra=regras()[chave]||regraDaLoja(t)||(ehCofrinho(t)?'ignorar':'');
+    const id=base+'#'+cont[base],chave=chaveDesc(t.tipo,t.desc),regra=regras()[chave]||regraDaLoja(t)||regraCofrinho(t);
     return {...t,id,chave,escolha:regra,auto:!!regra,ja:jaImportados.has(id),feito:false,par:false};
   });
   // nome do dono: o salvo, ou sugere quem aparece em Pix enviado E recebido no mesmo extrato
@@ -969,7 +976,7 @@ function importar(){
   const L=importacao?.linhas||[];
   const fora=r=>importacao&&(r.data<importacao.desde||r.data>importacao.ate);
   const ehEu=r=>{const n=semAcento(importacao?.meuNome||'').replace(/[^a-z]/g,'');return n.length>5&&/^pix/i.test(r.tipo.trim())&&semAcento(r.desc).replace(/[^a-z]/g,'').includes(n)};
-  L.forEach(r=>{const eu=ehEu(r);if(eu&&!r.eu&&!r.ja&&!r.feito){r.eu=true;r.escolha='ignorar';r.auto=false}else if(!eu&&r.eu){r.eu=false;r.escolha=regras()[r.chave]||regraDaLoja(r)||'';r.auto=!!r.escolha}});
+  L.forEach(r=>{const eu=ehEu(r);if(eu&&!r.eu&&!r.ja&&!r.feito){r.eu=true;r.escolha='ignorar';r.auto=false}else if(!eu&&r.eu){r.eu=false;r.escolha=regras()[r.chave]||regraDaLoja(r)||regraCofrinho(r);r.auto=!!r.escolha}});
   acharDuplicadas(L);
   const abertas=L.filter(r=>!r.ja&&!r.feito&&!fora(r)),pend=abertas.filter(r=>!r.dup);
   const dups=abertas.filter(dupSim).length,duvidas=abertas.filter(dupDuvida).length;
