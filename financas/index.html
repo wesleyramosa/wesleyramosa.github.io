@@ -863,21 +863,66 @@ function opcoesImport(sel){
   grupos.forEach(([ic,gs])=>gs.forEach(g=>{h+=`<optgroup label="${ic} ${GRUPOS[g].nome}">${catsDe(g).map(c=>{const v=g+'|'+c;return `<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(c)}</option>`}).join('')}</optgroup>`}));
   return h;
 }
+// ---------- notas duplicadas ----------
+// Compara cada linha do extrato com o que já está cadastrado (foto no Telegram, digitado ou outro arquivo): valor, local e dia.
+// O extrato não traz a hora; compras iguais no mesmo dia são separadas porque cada lançamento só casa com uma linha.
+const PALAVRAS_COMUNS=new Set('supermercado supermercados mercado mercadinho posto farmacia drogaria loja lojas comercio comercial restaurante lanchonete padaria panificacao ltda eireli brasil servicos produtos alimentos combustiveis compra compras pagamento debito credito cartao recebido enviado estabelecimento transferencia boleto para casa'.split(' '));
+const textoLocal=t=>semAcento(t).replace(/cp\s*:\s*[\d.\/-]+\s*-?/g,'').replace(/no estabelecimento/g,'').replace(/[^a-z]+/g,' ').trim();
+function mesmoLocal(a,b){
+  const x=textoLocal(a),y=textoLocal(b);if(!x||!y)return false;
+  const cx=x.replace(/ /g,''),cy=y.replace(/ /g,''),menor=Math.min(cx.length,cy.length);
+  if(cx===cy||(menor>=5&&!PALAVRAS_COMUNS.has(cx)&&!PALAVRAS_COMUNS.has(cy)&&(cx.startsWith(cy)||cy.startsWith(cx))))return true;
+  const py=new Set(y.split(' '));return x.split(' ').some(p=>p.length>=4&&!PALAVRAS_COMUNS.has(p)&&py.has(p));
+}
+const diasEntre=(a,b)=>Math.abs(Date.parse(a)-Date.parse(b))/864e5;
+// 'certa' = mesmo valor, local e dia · 'talvez' = mesmo valor, mas o dia ou o local não bate: a pessoa confere
+function compararNota(r,l){
+  if(Math.round(Math.abs(r.valor)*100)!==Math.round((+l.valor||0)*100))return null;
+  if((r.valor>0)!==(l.grupo==='entrada'||l.grupo==='renda'))return null;
+  const temData=/^\d{4}-\d\d-\d\d$/.test(l.venc||''),dias=temData?diasEntre(r.data,l.venc):99;
+  const local=mesmoLocal(r.desc,l.desc)||mesmoLocal(r.desc,l.estab);
+  if(dias===0&&local)return {tipo:'certa',peso:0};
+  if(l.imp)return dias===0?{tipo:'talvez',peso:5}:null; // veio de outro extrato: o dia é exato
+  if(dias<=3)return {tipo:'talvez',peso:(local?0:10)+dias+1};
+  // lançamento rápido, sem descrição: só o mês e a categoria são confiáveis
+  if(!l.desc&&l.mes===r.data.slice(0,7)&&r.escolha===l.grupo+'|'+l.cat)return {tipo:'talvez',peso:20};
+  return null;
+}
+function acharDuplicadas(L){
+  const ids=new Set(L.map(r=>r.id)),usados=new Set(db.lancs.filter(l=>l.imp&&ids.has(l.imp)).map(l=>l.id));
+  L.forEach(r=>{if(r.feito){if(r.dup)usados.add(r.dup.id)}else r.dup=null});
+  if(!importacao||importacao.analisar===false)return;
+  const pares=[];
+  L.forEach((r,i)=>{if(r.ja||r.feito||r.par||r.eu||r.escolha==='ignorar'||r.dupDec==='outra')return;
+    db.lancs.forEach(l=>{if(usados.has(l.id))return;const c=compararNota(r,l);if(c)pares.push({r,i,l,...c,peso:r.dupDec==='mesma'&&r.dupId===l.id?-1:c.peso})})});
+  pares.sort((a,b)=>a.peso-b.peso||a.i-b.i).forEach(({r,l,tipo})=>{if(r.dup||usados.has(l.id))return;usados.add(l.id);r.dup={id:l.id,tipo}});
+  L.forEach(r=>{if(r.dupDec==='mesma'&&!r.feito&&r.dup?.id!==r.dupId)r.dupDec=''}); // o par mudou: pergunta de novo
+}
+const dupSim=r=>!!r.dup&&(r.dup.tipo==='certa'||r.dupDec==='mesma');
+const dupDuvida=r=>!!r.dup&&!dupSim(r);
+function textoDup(r){
+  const l=db.lancs.find(x=>x.id===r.dup?.id);if(!l)return '';
+  const de=l.origem==='tg'?'foto no Telegram':l.imp?'outro extrato':'cadastrada à mão';
+  return `${esc(l.desc||l.cat)} · ${l.venc?fmtData(l.venc):l.mes} · ${brl(+l.valor)} · ${esc(GRUPOS[l.grupo]?.nome||l.grupo)} → ${esc(l.cat)} (${de}${l.pago?'':', em aberto'})`;
+}
 function importar(){
   const L=importacao?.linhas||[];
   const fora=r=>importacao&&(r.data<importacao.desde||r.data>importacao.ate);
   const ehEu=r=>{const n=semAcento(importacao?.meuNome||'').replace(/[^a-z]/g,'');return n.length>5&&/^pix/i.test(r.tipo.trim())&&semAcento(r.desc).replace(/[^a-z]/g,'').includes(n)};
   L.forEach(r=>{const eu=ehEu(r);if(eu&&!r.eu&&!r.ja&&!r.feito){r.eu=true;r.escolha='ignorar';r.auto=false}else if(!eu&&r.eu){r.eu=false;r.escolha=regras()[r.chave]||'';r.auto=!!r.escolha}});
-  const pend=L.filter(r=>!r.ja&&!r.feito&&!fora(r));
+  acharDuplicadas(L);
+  const abertas=L.filter(r=>!r.ja&&!r.feito&&!fora(r)),pend=abertas.filter(r=>!r.dup);
+  const dups=abertas.filter(dupSim).length,duvidas=abertas.filter(dupDuvida).length;
   const prontos=pend.filter(r=>r.escolha&&r.escolha!=='ignorar').length,semCat=pend.filter(r=>!r.escolha).length,ign=pend.filter(r=>r.escolha==='ignorar').length;
   const regrasLista=Object.entries(regras());
   let h=`<h2>📄 Importar extrato</h2><p class="sub">Envie o extrato do Inter em <b>PDF ou CSV</b>, do jeito que o banco gera (ou um arquivo OFX de qualquer banco). Na 1ª vez você escolhe a categoria de cada estabelecimento; nas próximas o app já preenche sozinho.</p>
   <div class="panel row"><label class="btn" style="cursor:pointer">📎 Escolher extrato (PDF, CSV ou OFX)<input type="file" id="fExt" accept=".pdf,.ofx,.csv,application/pdf,text/csv" hidden></label><span class="sub" style="margin:0" id="extMsg">${importacao?esc(importacao.nome)+` · ${L.length} movimentações`:''}</span></div>`;
   if(importacao){
-    h+=`<div class="cards">
+    h+=`<div class="cards c5">
       <div class="card" style="--c:var(--green)"><div class="lbl">✅ Prontos para lançar</div><div class="val">${prontos}</div><div class="det">com categoria escolhida ou aprendida</div></div>
       <div class="card" style="--c:var(--amber)"><div class="lbl">❓ Falta categoria</div><div class="val">${semCat}</div><div class="det">escolha uma vez e o app aprende</div></div>
       <div class="card" style="--c:var(--muted)"><div class="lbl">🚫 Ignorados</div><div class="val">${ign}</div><div class="det">transferências, devoluções…</div></div>
+      <div class="card" style="--c:var(--red)"><div class="lbl">🔁 Notas duplicadas</div><div class="val">${dups}</div><div class="det">${duvidas?`+ ${duvidas} para você conferir`:'fica só a que já está cadastrada'}</div></div>
       <div class="card" style="--c:var(--blue)"><div class="lbl">📌 Já no sistema</div><div class="val">${L.filter(r=>r.ja||r.feito).length}</div><div class="det">não serão lançados de novo</div></div>
     </div>
     <div class="panel row" style="gap:10px"><b>Meu nome no banco:</b><input class="in" id="impNome" value="${esc(importacao.meuNome)}" placeholder="Ex.: seu nome completo" style="max-width:320px">
@@ -886,13 +931,16 @@ function importar(){
       <label class="row" style="gap:6px">de <input class="in" type="date" id="impDe" value="${importacao.desde}" style="width:auto"></label>
       <label class="row" style="gap:6px">até <input class="in" type="date" id="impAte" value="${importacao.ate}" style="width:auto"></label>
       <span class="sub" style="margin:0">${L.filter(fora).length} movimentação(ões) fora do período não serão lançadas</span></div>
-    <div class="row" style="margin-bottom:12px"><button class="btn" id="bLancarImp" ${prontos||ign?'':'disabled style="opacity:.5"'}>Lançar ${prontos} e salvar o que aprendi</button><button class="btn sec" id="bSoFaltam">${importar.soFaltam?'Mostrar todos':'Mostrar só os que faltam categoria'}</button></div>
+    <div class="panel"><label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" id="impDup" ${importacao.analisar===false?'':'checked'}> <b>🔁 Analisar notas duplicadas</b></label>
+      <p class="sub" style="margin:6px 0 0">Compara local, dia e valor com o que você já cadastrou (foto no Telegram ou à mão) e deixa apenas uma. O extrato do banco não informa a hora, por isso vale o dia.</p></div>
+    ${duvidas?`<div class="alert">🔎 <b>${duvidas} possível(is) duplicada(s)</b>: o valor é igual, mas o local ou o dia não bate. Diga na lista se é a mesma compra; até lá, ela não é lançada.</div>`:''}
+    <div class="row" style="margin-bottom:12px"><button class="btn" id="bLancarImp" ${prontos||ign||dups?'':'disabled style="opacity:.5"'}>Lançar ${prontos} e salvar o que aprendi</button><button class="btn sec" id="bSoFaltam">${importar.soFaltam?'Mostrar todos':'Mostrar só os que faltam resolver'}</button></div>
     <div class="panel scroll"><table><thead><tr><th>Data</th><th>Movimentação</th><th class="n">Valor</th><th>Lançar como</th></tr></thead><tbody>
-    ${L.map((r,i)=>{if(importar.soFaltam&&(r.escolha||r.ja||r.feito||fora(r)))return '';
+    ${L.map((r,i)=>{if(importar.soFaltam&&(r.ja||r.feito||fora(r)||dupSim(r)||(r.escolha&&!r.dup)))return '';
       const fim=r.ja||r.feito||fora(r);
-      return `<tr style="${fim?'opacity:.45':''}"><td>${fmtData(r.data)}</td><td>${esc(r.desc.replace(/^No estabelecimento /i,'')||r.tipo)}<div style="font-size:12px;color:var(--muted)">${esc(r.tipo)}${r.auto?' · <span class="pos">aprendido ✓</span>':''}${r.par?' · devolvido/estornado':''}${r.eu?' · <b>você mesmo</b> — entre suas contas':''}</div></td>
+      return `<tr style="${fim?'opacity:.45':''}"><td>${fmtData(r.data)}</td><td>${esc(r.desc.replace(/^No estabelecimento /i,'')||r.tipo)}<div style="font-size:12px;color:var(--muted)">${esc(r.tipo)}${r.auto?' · <span class="pos">aprendido ✓</span>':''}${r.par?' · devolvido/estornado':''}${r.eu?' · <b>você mesmo</b> — entre suas contas':''}</div>${r.dup&&!r.ja?`<div style="font-size:12px;margin-top:3px">🔁 ${dupSim(r)?"Já cadastrada":"Parecida com"}: ${textoDup(r)}</div>`:''}</td>
       <td class="n ${r.valor<0?'neg':'pos'}">${brl(r.valor)}</td>
-      <td>${fim?`<span class="pill ${fora(r)&&!r.ja&&!r.feito?'pend':'ok'}">${r.ja?'já importado':r.feito?(r.escolha==='ignorar'?'ignorado':'lançado'):'fora do período — não será lançado'}</span>`:`<select class="in" data-imp="${i}" style="min-width:220px">${opcoesImport(r.escolha)}</select>`}</td></tr>`}).join('')}
+      <td>${fim?`<span class="pill ${fora(r)&&!r.ja&&!r.feito?'pend':'ok'}">${r.ja?'já importado':r.feito?(r.dup?'duplicada — não lançada':r.escolha==='ignorar'?'ignorado':'lançado'):'fora do período — não será lançado'}</span>`:`${r.dup||r.dupDec==='outra'?`<select class="in" data-dup-imp="${i}" style="min-width:220px;margin-bottom:4px">${dupDuvida(r)?'<option value="" selected>— é a mesma compra? —</option>':''}<option value="mesma" ${dupSim(r)?'selected':''}>🔁 É a mesma: não lançar</option><option value="outra" ${r.dupDec==='outra'?'selected':''}>➕ É outra compra: lançar</option></select>`:''}${r.dup?'':`<select class="in" data-imp="${i}" style="min-width:220px">${opcoesImport(r.escolha)}</select>`}`}</td></tr>`}).join('')}
     </tbody></table></div>`;
   }
   h+=`<div class="panel"><h3>O que o app já aprendeu (${regrasLista.length})</h3>${regrasLista.length?regrasLista.sort((a,b)=>(db.config.regrasNome?.[a[0]]||a[0]).localeCompare(db.config.regrasNome?.[b[0]]||b[0])).map(([k,v])=>`<span class="pill pend" style="margin:3px;display:inline-block">${esc(db.config.regrasNome?.[k]||k.split('|')[1]||k.split('|')[0])} → ${esc(ROTULO_ESC(v))} <button class="icon" style="padding:0 2px" data-regra-del="${esc(k)}" title="Esquecer">✕</button></span>`).join(''):'<p class="sub" style="margin:0">Nada ainda. Importe um extrato e escolha as categorias.</p>'}</div>`;
@@ -912,21 +960,30 @@ function importar(){
     L.forEach(x=>{if(x!==r&&x.chave===r.chave&&!x.ja&&!x.feito&&!x.par&&!x.eu&&!fora(x)&&(!x.escolha||x.auto))x.escolha=r.escolha});
     importar();
   });
+  app.querySelectorAll('[data-dup-imp]').forEach(sel=>sel.onchange=()=>{
+    const r=L[+sel.dataset.dupImp];r.dupDec=sel.value;if(r.dup)r.dupId=r.dup.id;importar();
+  });
+  impDup.onchange=()=>{importacao.analisar=impDup.checked;importar()};
   impNome.onchange=()=>{importacao.meuNome=impNome.value.trim();importar()};
   impDe.onchange=()=>{importacao.desde=impDe.value||'0000';importar()};
   impAte.onchange=()=>{importacao.ate=impAte.value||'9999';importar()};
   bSoFaltam.onclick=()=>{importar.soFaltam=!importar.soFaltam;importar()};
   bLancarImp.onclick=()=>{
-    let n=0,aprendeu=0;
+    let n=0,aprendeu=0,nDup=0;
+    acharDuplicadas(L);
     L.forEach(r=>{
-      if(r.ja||r.feito||!r.escolha||fora(r))return;
+      if(r.ja||r.feito||fora(r))return;
+      if(r.dup){ // já cadastrada: só liga ao extrato, para ser reconhecida nas próximas importações
+        if(!dupSim(r))return;
+        const l=db.lancs.find(x=>x.id===r.dup.id);if(l&&!l.imp)l.imp=r.id;r.feito=true;nDup++;return}
+      if(!r.escolha)return;
       if(!r.par&&!r.eu&&regras()[r.chave]!==r.escolha){regras()[r.chave]=r.escolha;(db.config.regrasNome||(db.config.regrasNome={}))[r.chave]=(r.desc.replace(/^No estabelecimento /i,'')||r.tipo).slice(0,60);aprendeu++}
       r.feito=true;if(r.escolha==='ignorar')return;
       const [g,cat]=r.escolha.split('|');
       db.lancs.push({id:uid(),grupo:g,cat,desc:(r.desc.replace(/^No estabelecimento /i,'')||r.tipo),valor:Math.abs(r.valor),mes:r.data.slice(0,7),venc:r.data,pago:true,imp:r.id});n++;
     });
     if(importacao.meuNome)db.config.meusNomes=[importacao.meuNome];
-    save();toast(`${n} lançamento(s) criados · ${aprendeu} regra(s) aprendidas`);importar();
+    save();toast(`${n} lançamento(s) criados · ${aprendeu} regra(s) aprendidas${nDup?` · ${nDup} duplicada(s) não lançada(s)`:''}`);importar();
   };
 }
 
