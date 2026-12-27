@@ -789,7 +789,7 @@ const regras=()=>db.config.regras||(db.config.regras={});
 const semAcento=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const chaveDesc=(tipo,desc)=>semAcento(tipo).replace(/[^a-z]/g,'')+'|'+semAcento(desc).replace(/cp\s*:\s*[\d.\/-]+\s*-?/g,'').replace(/no estabelecimento/g,'').replace(/[^a-z]/g,'');
 let importacao=null;
-function carregarScript(src){return new Promise((ok,erro)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=erro;document.head.appendChild(s)})}
+function carregarScript(src,sri){return new Promise((ok,erro)=>{const s=document.createElement('script');if(sri){s.integrity=sri;s.crossOrigin='anonymous'}s.src=src;s.onload=ok;s.onerror=erro;document.head.appendChild(s)})}
 async function lerPdf(file){
   if(!window.pdfjsLib){
     await carregarScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
@@ -822,7 +822,7 @@ function extrairInter(linhas){
 async function lerCsv(file){
   const buf=await file.arrayBuffer();let txt=new TextDecoder('utf-8').decode(buf);
   if(txt.includes('\uFFFD'))txt=new TextDecoder('windows-1252').decode(buf);
-  const ls=txt.split(/\r?\n/);const ini=ls.findIndex(l=>/^\s*data/i.test(l)&&l.includes(';'));if(ini<0)return [];
+  const ls=txt.split(/\r?\n/);const ini=ls.findIndex(l=>/^\s*data[^;]*;\s*hist/i.test(l));if(ini<0)return lerTabela(linhasCsv(txt));
   return ls.slice(ini+1).map(l=>l.split(';')).filter(c=>c.length>=4&&/^\d{2}\/\d{2}\/\d{4}$/.test(c[0].trim())).map(c=>{
     const [d,m,a]=c[0].trim().split('/');let desc=c[2].trim();
     // compra no cartão: nome do estabelecimento ocupa 22 letras, depois vem cidade e "Bra" (igual ao PDF)
@@ -830,17 +830,76 @@ async function lerCsv(file){
     return {data:`${a}-${m}-${d}`,tipo:c[1].trim(),desc,valor:parseFloat(c[3].trim().replace(/\./g,'').replace(',','.'))};
   }).filter(t=>!isNaN(t.valor)).reverse();
 }
+// ---------- planilhas (Excel ou CSV) com cabeçalho: PicPay, Inter salvo em Excel e parecidos ----------
+function linhasCsv(txt){
+  txt=txt.replace(/^\uFEFF/,'');const cab=txt.split(/\r?\n/).find(l=>/data/i.test(l)&&/valor/i.test(l))||'';
+  const sep=[';','\t',','].sort((a,b)=>cab.split(b).length-cab.split(a).length)[0];
+  const out=[];let lin=[],c='',asp=false;
+  for(let i=0;i<txt.length;i++){const ch=txt[i];
+    if(asp){if(ch==='"'){if(txt[i+1]==='"'){c+='"';i++}else asp=false}else c+=ch}
+    else if(ch==='"')asp=true;
+    else if(ch===sep){lin.push(c);c=''}
+    else if(ch==='\n'){lin.push(c);out.push(lin);lin=[];c=''}
+    else if(ch!=='\r')c+=ch;
+  }
+  if(c||lin.length){lin.push(c);out.push(lin)}
+  return out;
+}
+const p2=n=>String(n).padStart(2,'0');
+function dataCelula(v){ // texto (30/11/2026 ou 2026-11-30) ou número de série do Excel
+  if(typeof v==='number'&&v>20000&&v<80000)return new Date(Math.round((Math.floor(v)-25569)*864e5)).toISOString().slice(0,10);
+  const t=String(v??'').trim();let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return `${m[1]}-${p2(m[2])}-${p2(m[3])}`;
+  m=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?`${m[3]}-${p2(m[2])}-${p2(m[1])}`:'';
+}
+function horaCelula(v){
+  if(typeof v==='number'){const min=Math.round((v-Math.floor(v))*1440)%1440;return p2(Math.floor(min/60))+':'+p2(min%60)}
+  const m=String(v??'').match(/(\d{1,2}):(\d{2})/);return m?p2(m[1])+':'+m[2]:'';
+}
+function valorCelula(v){
+  if(typeof v==='number')return Math.round(v*100)/100;
+  let t=String(v??'').replace(/[\u2212\u2013\u2014]/g,'-').replace(/[^\d,.-]/g,'');
+  if(t.includes(',')||!/\.\d{1,2}$/.test(t))t=t.replace(/\./g,'').replace(',','.');
+  return parseFloat(t);
+}
+function lerTabela(linhas){
+  const nomes=l=>l.map(c=>semAcento(c).replace(/\s+/g,' ').trim());
+  const ini=linhas.findIndex(l=>{const n=nomes(l);return n.some(c=>/^data/.test(c))&&n.some(c=>/^valor/.test(c))});if(ini<0)return [];
+  const cab=nomes(linhas[ini]),col=re=>cab.findIndex(c=>re.test(c));
+  const cD=col(/^data/),cH=col(/^hora/),cT=col(/^(tipo|historico)/),cN=col(/origem|destino|descricao|estabelecimento|detalhe/),cV=col(/^valor/);
+  const pega=(l,i)=>i<0?'':String(l[i]??'').replace(/\s+/g,' ').trim();
+  return linhas.slice(ini+1).map(l=>{
+    let desc=pega(l,cN);const tipo=pega(l,cT)||'Movimentação';
+    if(/\sBra$/i.test(desc)&&desc.length>26){ // "nome da loja" (até 22 letras) + cidade + "Bra"
+      const cortou=desc[22]!==' '&&desc[21]!==' ';desc=desc.slice(0,22).trim();
+      if(cH>=0&&cortou&&desc.includes(' '))desc=desc.replace(/ [^ ]*$/,''); // PicPay: sobrou um pedaço da cidade
+    }
+    return {data:dataCelula(l[cD]),hora:cH>=0&&pega(l,cH)?horaCelula(l[cH]):'',tipo,desc,valor:valorCelula(l[cV])};
+  }).filter(t=>t.data&&t.valor&&!/^saldo/i.test(t.tipo)&&!/^saldo (do dia|anterior|final|total)/i.test(t.desc)).sort((a,b)=>(b.data+b.hora).localeCompare(a.data+a.hora));
+}
+async function lerExcel(file){
+  if(!window.XLSX)await carregarScript('https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js','sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT');
+  const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
+  for(const n of wb.SheetNames){const t=lerTabela(XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''}));if(t.length)return t}
+  return [];
+}
 function lerOfx(txt){
   return [...txt.matchAll(/<STMTTRN>([\s\S]*?)(?=<\/STMTTRN>|<STMTTRN>|<\/BANKTRANLIST>)/gi)].map(m=>{
     const g=k=>((m[1].match(new RegExp('<'+k+'>([^<\\r\\n]*)','i'))||[])[1]||'').trim();const d=g('DTPOSTED');
     return {data:`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6,8)}`,tipo:g('TRNTYPE'),desc:g('MEMO')||g('NAME'),valor:parseFloat(g('TRNAMT').replace(',','.'))};
   }).filter(t=>/^\d{4}-\d\d-\d\d$/.test(t.data)&&!isNaN(t.valor));
 }
+// loja já aprendida em outro banco (ex.: Inter) vale também aqui
+function regraDaLoja(t){
+  const loja=chaveDesc('',t.desc).slice(1);if(!/compra/i.test(t.tipo)||loja.length<6)return '';
+  const k=Object.keys(regras()).find(k=>k.startsWith('compra')&&k.split('|')[1]===loja);return k?regras()[k]:'';
+}
+// dinheiro que só foi para o cofrinho ou voltou dele continua sendo seu
+const ehCofrinho=t=>/^dinheiro (guardado|resgatado|retirado)/i.test(t.tipo.trim());
 function prepararImportacao(txs,nome){
   const jaImportados=new Set(db.lancs.map(l=>l.imp).filter(Boolean)),cont={};
   const linhas=txs.map(t=>{
-    const base=`${t.data}|${t.valor}|${chaveDesc(t.tipo,t.desc)}`;cont[base]=(cont[base]||0)+1;
-    const id=base+'#'+cont[base],chave=chaveDesc(t.tipo,t.desc),regra=regras()[chave]||'';
+    const base=`${t.data}${t.hora?' '+t.hora:''}|${t.valor}|${chaveDesc(t.tipo,t.desc)}`;cont[base]=(cont[base]||0)+1;
+    const id=base+'#'+cont[base],chave=chaveDesc(t.tipo,t.desc),regra=regras()[chave]||regraDaLoja(t)||(ehCofrinho(t)?'ignorar':'');
     return {...t,id,chave,escolha:regra,auto:!!regra,ja:jaImportados.has(id),feito:false,par:false};
   });
   // nome do dono: o salvo, ou sugere quem aparece em Pix enviado E recebido no mesmo extrato
@@ -865,7 +924,7 @@ function opcoesImport(sel){
 }
 // ---------- notas duplicadas ----------
 // Compara cada linha do extrato com o que já está cadastrado (foto no Telegram, digitado ou outro arquivo): valor, local e dia.
-// O extrato não traz a hora; compras iguais no mesmo dia são separadas porque cada lançamento só casa com uma linha.
+// A hora só é comparada quando os dois lados têm (PicPay traz, Inter não); compras iguais no mesmo dia são separadas porque cada lançamento só casa com uma linha.
 const PALAVRAS_COMUNS=new Set('supermercado supermercados mercado mercadinho posto farmacia drogaria loja lojas comercio comercial restaurante lanchonete padaria panificacao ltda eireli brasil servicos produtos alimentos combustiveis compra compras pagamento debito credito cartao recebido enviado estabelecimento transferencia boleto para casa'.split(' '));
 const textoLocal=t=>semAcento(t).replace(/cp\s*:\s*[\d.\/-]+\s*-?/g,'').replace(/no estabelecimento/g,'').replace(/[^a-z]+/g,' ').trim();
 function mesmoLocal(a,b){
@@ -879,6 +938,7 @@ const diasEntre=(a,b)=>Math.abs(Date.parse(a)-Date.parse(b))/864e5;
 function compararNota(r,l){
   if(Math.round(Math.abs(r.valor)*100)!==Math.round((+l.valor||0)*100))return null;
   if((r.valor>0)!==(l.grupo==='entrada'||l.grupo==='renda'))return null;
+  if(r.hora&&l.hora&&(r.hora!==l.hora||r.data!==l.venc))return null; // os dois têm hora: precisa ser a mesma
   const temData=/^\d{4}-\d\d-\d\d$/.test(l.venc||''),dias=temData?diasEntre(r.data,l.venc):99;
   const local=mesmoLocal(r.desc,l.desc)||mesmoLocal(r.desc,l.estab);
   if(dias===0&&local)return {tipo:'certa',peso:0};
@@ -909,14 +969,14 @@ function importar(){
   const L=importacao?.linhas||[];
   const fora=r=>importacao&&(r.data<importacao.desde||r.data>importacao.ate);
   const ehEu=r=>{const n=semAcento(importacao?.meuNome||'').replace(/[^a-z]/g,'');return n.length>5&&/^pix/i.test(r.tipo.trim())&&semAcento(r.desc).replace(/[^a-z]/g,'').includes(n)};
-  L.forEach(r=>{const eu=ehEu(r);if(eu&&!r.eu&&!r.ja&&!r.feito){r.eu=true;r.escolha='ignorar';r.auto=false}else if(!eu&&r.eu){r.eu=false;r.escolha=regras()[r.chave]||'';r.auto=!!r.escolha}});
+  L.forEach(r=>{const eu=ehEu(r);if(eu&&!r.eu&&!r.ja&&!r.feito){r.eu=true;r.escolha='ignorar';r.auto=false}else if(!eu&&r.eu){r.eu=false;r.escolha=regras()[r.chave]||regraDaLoja(r)||'';r.auto=!!r.escolha}});
   acharDuplicadas(L);
   const abertas=L.filter(r=>!r.ja&&!r.feito&&!fora(r)),pend=abertas.filter(r=>!r.dup);
   const dups=abertas.filter(dupSim).length,duvidas=abertas.filter(dupDuvida).length;
   const prontos=pend.filter(r=>r.escolha&&r.escolha!=='ignorar').length,semCat=pend.filter(r=>!r.escolha).length,ign=pend.filter(r=>r.escolha==='ignorar').length;
   const regrasLista=Object.entries(regras());
-  let h=`<h2>📄 Importar extrato</h2><p class="sub">Envie o extrato do Inter em <b>PDF ou CSV</b>, do jeito que o banco gera (ou um arquivo OFX de qualquer banco). Na 1ª vez você escolhe a categoria de cada estabelecimento; nas próximas o app já preenche sozinho.</p>
-  <div class="panel row"><label class="btn" style="cursor:pointer">📎 Escolher extrato (PDF, CSV ou OFX)<input type="file" id="fExt" accept=".pdf,.ofx,.csv,application/pdf,text/csv" hidden></label><span class="sub" style="margin:0" id="extMsg">${importacao?esc(importacao.nome)+` · ${L.length} movimentações`:''}</span></div>`;
+  let h=`<h2>📄 Importar extrato</h2><p class="sub">Envie o extrato do <b>Inter</b> (PDF, CSV ou Excel), do <b>PicPay</b> (CSV ou Excel) ou um arquivo OFX de qualquer banco. Na 1ª vez você escolhe a categoria de cada estabelecimento; nas próximas o app já preenche sozinho.</p>
+  <div class="panel row"><label class="btn" style="cursor:pointer">📎 Escolher extrato (PDF, Excel, CSV ou OFX)<input type="file" id="fExt" accept=".pdf,.ofx,.csv,.xlsx,.xls,.ods,application/pdf,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden></label><span class="sub" style="margin:0" id="extMsg">${importacao?esc(importacao.nome)+` · ${L.length} movimentações`:''}</span></div>`;
   if(importacao){
     h+=`<div class="cards c5">
       <div class="card" style="--c:var(--green)"><div class="lbl">✅ Prontos para lançar</div><div class="val">${prontos}</div><div class="det">com categoria escolhida ou aprendida</div></div>
@@ -932,13 +992,13 @@ function importar(){
       <label class="row" style="gap:6px">até <input class="in" type="date" id="impAte" value="${importacao.ate}" style="width:auto"></label>
       <span class="sub" style="margin:0">${L.filter(fora).length} movimentação(ões) fora do período não serão lançadas</span></div>
     <div class="panel"><label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" id="impDup" ${importacao.analisar===false?'':'checked'}> <b>🔁 Analisar notas duplicadas</b></label>
-      <p class="sub" style="margin:6px 0 0">Compara local, dia e valor com o que você já cadastrou (foto no Telegram ou à mão) e deixa apenas uma. O extrato do banco não informa a hora, por isso vale o dia.</p></div>
+      <p class="sub" style="margin:6px 0 0">Compara local, dia e valor com o que você já cadastrou (foto no Telegram ou à mão) e deixa apenas uma. A hora também conta quando os dois lados têm (o PicPay informa; o Inter e as fotos do Telegram, não).</p></div>
     ${duvidas?`<div class="alert">🔎 <b>${duvidas} possível(is) duplicada(s)</b>: o valor é igual, mas o local ou o dia não bate. Diga na lista se é a mesma compra; até lá, ela não é lançada.</div>`:''}
     <div class="row" style="margin-bottom:12px"><button class="btn" id="bLancarImp" ${prontos||ign||dups?'':'disabled style="opacity:.5"'}>Lançar ${prontos} e salvar o que aprendi</button><button class="btn sec" id="bSoFaltam">${importar.soFaltam?'Mostrar todos':'Mostrar só os que faltam resolver'}</button></div>
     <div class="panel scroll"><table><thead><tr><th>Data</th><th>Movimentação</th><th class="n">Valor</th><th>Lançar como</th></tr></thead><tbody>
     ${L.map((r,i)=>{if(importar.soFaltam&&(r.ja||r.feito||fora(r)||dupSim(r)||(r.escolha&&!r.dup)))return '';
       const fim=r.ja||r.feito||fora(r);
-      return `<tr style="${fim?'opacity:.45':''}"><td>${fmtData(r.data)}</td><td>${esc(r.desc.replace(/^No estabelecimento /i,'')||r.tipo)}<div style="font-size:12px;color:var(--muted)">${esc(r.tipo)}${r.auto?' · <span class="pos">aprendido ✓</span>':''}${r.par?' · devolvido/estornado':''}${r.eu?' · <b>você mesmo</b> — entre suas contas':''}</div>${r.dup&&!r.ja?`<div style="font-size:12px;margin-top:3px">🔁 ${dupSim(r)?"Já cadastrada":"Parecida com"}: ${textoDup(r)}</div>`:''}</td>
+      return `<tr style="${fim?'opacity:.45':''}"><td>${fmtData(r.data)}${r.hora?`<div style="font-size:12px;color:var(--muted)">${r.hora}</div>`:''}</td><td>${esc(r.desc.replace(/^No estabelecimento /i,'')||r.tipo)}<div style="font-size:12px;color:var(--muted)">${esc(r.tipo)}${r.auto?' · <span class="pos">aprendido ✓</span>':''}${r.par?' · devolvido/estornado':''}${r.eu?' · <b>você mesmo</b> — entre suas contas':''}</div>${r.dup&&!r.ja?`<div style="font-size:12px;margin-top:3px">🔁 ${dupSim(r)?"Já cadastrada":"Parecida com"}: ${textoDup(r)}</div>`:''}</td>
       <td class="n ${r.valor<0?'neg':'pos'}">${brl(r.valor)}</td>
       <td>${fim?`<span class="pill ${fora(r)&&!r.ja&&!r.feito?'pend':'ok'}">${r.ja?'já importado':r.feito?(r.dup?'duplicada — não lançada':r.escolha==='ignorar'?'ignorado':'lançado'):'fora do período — não será lançado'}</span>`:`${r.dup||r.dupDec==='outra'?`<select class="in" data-dup-imp="${i}" style="min-width:220px;margin-bottom:4px">${dupDuvida(r)?'<option value="" selected>— é a mesma compra? —</option>':''}<option value="mesma" ${dupSim(r)?'selected':''}>🔁 É a mesma: não lançar</option><option value="outra" ${r.dupDec==='outra'?'selected':''}>➕ É outra compra: lançar</option></select>`:''}${r.dup?'':`<select class="in" data-imp="${i}" style="min-width:220px">${opcoesImport(r.escolha)}</select>`}`}</td></tr>`}).join('')}
     </tbody></table></div>`;
@@ -948,10 +1008,10 @@ function importar(){
   fExt.onchange=async()=>{
     const f=fExt.files[0];if(!f)return;extMsg.textContent='Lendo o extrato…';
     try{
-      const txs=/\.ofx$/i.test(f.name)?lerOfx(await f.text()):/\.csv$/i.test(f.name)?await lerCsv(f):await lerPdf(f);
-      if(!txs.length){extMsg.textContent='Não encontrei movimentações. Use o arquivo original baixado do app do Inter (PDF ou CSV), sem abrir e salvar de novo no Google Planilhas ou Excel.';return}
+      const txs=/\.ofx$/i.test(f.name)?lerOfx(await f.text()):/\.csv$/i.test(f.name)?await lerCsv(f):/\.(xlsx|xls|ods)$/i.test(f.name)?await lerExcel(f):await lerPdf(f);
+      if(!txs.length){extMsg.textContent='Não encontrei movimentações. Inter: PDF, CSV ou Excel. PicPay: CSV ou Excel (o PDF do PicPay não funciona). A planilha precisa ter as colunas data e valor.';return}
       prepararImportacao(txs,f.name);importar.soFaltam=false;importar();
-    }catch(e){extMsg.textContent='Não consegui ler esse arquivo. Use o PDF ou CSV original do Inter.'}
+    }catch(e){extMsg.textContent='Não consegui ler esse arquivo. Confira a internet e tente de novo com PDF, CSV ou Excel.'}
   };
   if(!importacao)return;
   app.querySelectorAll('[data-imp]').forEach(sel=>sel.onchange=()=>{
@@ -975,12 +1035,12 @@ function importar(){
       if(r.ja||r.feito||fora(r))return;
       if(r.dup){ // já cadastrada: só liga ao extrato, para ser reconhecida nas próximas importações
         if(!dupSim(r))return;
-        const l=db.lancs.find(x=>x.id===r.dup.id);if(l&&!l.imp)l.imp=r.id;r.feito=true;nDup++;return}
+        const l=db.lancs.find(x=>x.id===r.dup.id);if(l&&!l.imp){l.imp=r.id;if(r.hora&&l.venc===r.data)l.hora=r.hora}r.feito=true;nDup++;return}
       if(!r.escolha)return;
       if(!r.par&&!r.eu&&regras()[r.chave]!==r.escolha){regras()[r.chave]=r.escolha;(db.config.regrasNome||(db.config.regrasNome={}))[r.chave]=(r.desc.replace(/^No estabelecimento /i,'')||r.tipo).slice(0,60);aprendeu++}
       r.feito=true;if(r.escolha==='ignorar')return;
       const [g,cat]=r.escolha.split('|');
-      db.lancs.push({id:uid(),grupo:g,cat,desc:(r.desc.replace(/^No estabelecimento /i,'')||r.tipo),valor:Math.abs(r.valor),mes:r.data.slice(0,7),venc:r.data,pago:true,imp:r.id});n++;
+      db.lancs.push({id:uid(),grupo:g,cat,desc:(r.desc.replace(/^No estabelecimento /i,'')||r.tipo),valor:Math.abs(r.valor),mes:r.data.slice(0,7),venc:r.data,pago:true,imp:r.id,...(r.hora?{hora:r.hora}:{})});n++;
     });
     if(importacao.meuNome)db.config.meusNomes=[importacao.meuNome];
     save();toast(`${n} lançamento(s) criados · ${aprendeu} regra(s) aprendidas${nDup?` · ${nDup} duplicada(s) não lançada(s)`:''}`);importar();
