@@ -165,6 +165,8 @@ function novaCategoria(g,mesForm){
 function migrar(){
   dividas().forEach(d=>{if(!d.tipo)d.tipo='empresa'});
   db.lancs.forEach(l=>{
+    // categoria com barra no nome que foi gravada pela metade ("Médico ") volta ao nome completo
+    if(GRUPOS[l.grupo]&&l.cat&&l.grupo!=='divida'){const cs=catsDe(l.grupo);if(!cs.includes(l.cat)){const c=cs.find(c=>c.startsWith(l.cat+'|'));if(c)l.cat=c}}
     if(l.div&&l.grupo!=='divida')l.grupo='divida';
     if(l.grupo==='divida'){const d=dividas().find(x=>x.id===l.div);l.cat=d?TIPOS_DIV[tipoDiv(d)]:(l.cat==='Casa'?'Casa':'Empresa')}
   });
@@ -503,7 +505,7 @@ function painelCategorias(g){
     <td><div class="bar" style="margin:0"><i style="width:${metaTot?Math.min(100,tot/metaTot*100):0}%;background:${metaTot&&tot>metaTot?'var(--red)':'var(--green)'}"></i></div></td>
     <td class="n" style="color:${difTot<0?'var(--red)':'var(--green)'}"><b>${metaTot?(difTot<0?'estourou '+brl(-difTot):'sobra '+brl(difTot)):'—'}</b></td>
     <td class="n">${pctRenda(tot)}</td><td class="n"><button class="btn sec sm" data-novo="${g}" data-cat="__nova">+ Categoria</button></td></tr>
-  ${catsDe(g).map(linha).join('')}
+  ${[...new Set([...catsDe(g),...ls.map(l=>l.cat)])].map(linha).join('')}
   </tbody></table></div>`;
 }
 function catBars(g){
@@ -922,7 +924,7 @@ function prepararImportacao(txs,nome){
   const principal=Object.entries(porMes).sort((a,b)=>b[1]-a[1]||b[0].localeCompare(a[0]))[0][0];
   importacao={nome,linhas,meuNome:sugestao,desde:principal+'-01',ate:linhas.reduce((m,r)=>r.data>m?r.data:m,'')};
 }
-const ROTULO_ESC=v=>{if(v==='ignorar')return 'Ignorar';const [g,c]=v.split('|');return `${GRUPOS[g]?.nome||g} → ${c}`};
+const ROTULO_ESC=v=>{if(v==='ignorar')return 'Ignorar';const [g,c]=v.split(/\|(.*)/s);return `${GRUPOS[g]?.nome||g} → ${c}`};
 function opcoesImport(sel){
   const grupos=[['🏢',['entrada','contador','imposto','empresa']],['🏠',['renda','pessoal']]];
   let h=`<option value="">— escolha a categoria —</option><option value="ignorar" ${sel==='ignorar'?'selected':''}>🚫 Ignorar (não lançar)</option>`;
@@ -1046,7 +1048,7 @@ function importar(){
       if(!r.escolha)return;
       if(!r.par&&!r.eu&&regras()[r.chave]!==r.escolha){regras()[r.chave]=r.escolha;(db.config.regrasNome||(db.config.regrasNome={}))[r.chave]=(r.desc.replace(/^No estabelecimento /i,'')||r.tipo).slice(0,60);aprendeu++}
       r.feito=true;if(r.escolha==='ignorar')return;
-      const [g,cat]=r.escolha.split('|');
+      const [g,cat]=r.escolha.split(/\|(.*)/s); // só na 1ª barra: "Médico | Farmácia" tem barra no nome
       db.lancs.push({id:uid(),grupo:g,cat,desc:(r.desc.replace(/^No estabelecimento /i,'')||r.tipo),valor:Math.abs(r.valor),mes:r.data.slice(0,7),venc:r.data,pago:true,imp:r.id,...(r.hora?{hora:r.hora}:{})});n++;
     });
     if(importacao.meuNome)db.config.meusNomes=[importacao.meuNome];
@@ -1117,7 +1119,7 @@ app.addEventListener('click',e=>{
 
 function render(){
   if(!logado)return;
-  montarNav();const r=rota();
+  migrar();montarNav();const r=rota();
   if(r==='casa')painelCasa();
   else if(r==='dividacasa')lista('divida','casa');
   else if(r==='divida')lista('divida','empresa');
